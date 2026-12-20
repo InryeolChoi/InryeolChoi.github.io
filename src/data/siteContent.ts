@@ -282,6 +282,46 @@ export const portfolioItems: PortfolioItem[] = [
 
 export const projectItems: ProjectItem[] = [
   {
+    id: "oakdb",
+    title: "OakDB",
+    subtitle: {
+      ko: "Rust 키값 데이터베이스 엔진",
+      en: "Key-value database engine in Rust"
+    },
+    role: {
+      ko: "스토리지 엔진 구현 및 커밋 성능 분석",
+      en: "Storage engine implementation and commit performance analysis"
+    },
+    problem: {
+      ko: "DB가 커질수록 커밋 시 트리의 페이지 참조를 복사하는 비용이 커졌습니다. Mac M3에서 4 GiB DB를 단일 스레드로 처리할 때는 복제 시간이 디스크 동기화 시간보다 길었습니다.",
+      en: "Copying page references at commit time grew more expensive as the database grew. With one thread and a 4 GiB database on an M3 Mac, cloning took longer than syncing to disk."
+    },
+    approach: {
+      ko: "페이지 256개를 한 묶음으로 공유하고, 처음 변경하는 묶음만 복사하도록 트리 구조를 바꿨습니다. 묶음 복사 비용까지 반영하기 위해 전체 커밋 처리량을 비교했습니다.",
+      en: "I grouped page references into shared chunks of 256 and copied each chunk on its first write. I measured end-to-end throughput to include the cost of copying modified chunks."
+    },
+    summary: {
+      ko: "Mac M3에서 4 GiB DB의 단일 스레드 처리량을 초당 135건에서 332건으로 높였습니다.",
+      en: "Single-thread throughput rose from 135 to 332 commits per second on an M3 Mac with a 4 GiB database."
+    },
+    highlights: {
+      ko: [
+        "64스레드에서 초당 5,487건 → 6,410건",
+        "벤치마크 0020·0021의 6회 측정 중앙값"
+      ],
+      en: [
+        "64 threads: 5,487 to 6,410 commits per second",
+        "Median of six runs in benchmarks 0020 and 0021"
+      ]
+    },
+    techStack: [
+      "Rust",
+      "Copy-on-write",
+      "Group commit"
+    ],
+    githubUrl: "https://github.com/InryeolChoi/Oakdb"
+  },
+  {
     id: "agenttrap",
     title: "AgentTrap",
     subtitle: {

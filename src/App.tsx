@@ -23,38 +23,26 @@ const themeColorByTheme: Record<ResolvedTheme, string> = {
   light: "#f8fafc",
   dark: "#0b1220",
 };
-const documentDownloadFiles: Record<
-  Locale,
+const cvDownloadFiles = [
   {
-    cv: {
-      href: string;
-      filename: string;
-    };
-    portfolio: {
-      href: string;
-      filename: string;
-    };
-  }
-> = {
+    key: "downloadCvKo",
+    href: "/downloads/inryeol-choi-cv.pdf",
+    filename: "inryeol-choi-cv.pdf",
+  },
+  {
+    key: "downloadCvEn",
+    href: "/downloads/inryeol-choi-cv-en.pdf",
+    filename: "inryeol-choi-cv-en.pdf",
+  },
+] as const;
+const portfolioDownloadFiles: Record<Locale, { href: string; filename: string }> = {
   ko: {
-    cv: {
-      href: "/downloads/inryeol-choi-cv.pdf",
-      filename: "inryeol-choi-cv.pdf",
-    },
-    portfolio: {
-      href: "/downloads/inryeol-choi-portfolio.pdf",
-      filename: "inryeol-choi-portfolio.pdf",
-    },
+    href: "/downloads/inryeol-choi-portfolio.pdf",
+    filename: "inryeol-choi-portfolio.pdf",
   },
   en: {
-    cv: {
-      href: "/downloads/inryeol-choi-cv-en.pdf",
-      filename: "inryeol-choi-cv-en.pdf",
-    },
-    portfolio: {
-      href: "/downloads/inryeol-choi-portfolio-en.pdf",
-      filename: "inryeol-choi-portfolio-en.pdf",
-    },
+    href: "/downloads/inryeol-choi-portfolio-en.pdf",
+    filename: "inryeol-choi-portfolio-en.pdf",
   },
 };
 
@@ -83,7 +71,7 @@ function App() {
   );
   const locale: Locale = getLocale(i18n.language);
   const resolvedTheme: ResolvedTheme = themeMode === "system" ? systemTheme : themeMode;
-  const downloads = documentDownloadFiles[locale];
+  const portfolioDownload = portfolioDownloadFiles[locale];
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -163,19 +151,22 @@ function App() {
         </main>
         <footer className="pageFooter" aria-label={t("documentDownloads")}>
           <div className="downloadActions">
-            <a
-              className="downloadButton"
-              href={downloads.cv.href}
-              download={downloads.cv.filename}
-            >
-              <FiFileText aria-hidden="true" className="downloadButtonIcon" />
-              <span>{t("downloadCv")}</span>
-              <FiDownload aria-hidden="true" className="downloadButtonCue" />
-            </a>
+            {cvDownloadFiles.map((file) => (
+              <a
+                key={file.key}
+                className="downloadButton"
+                href={file.href}
+                download={file.filename}
+              >
+                <FiFileText aria-hidden="true" className="downloadButtonIcon" />
+                <span>{t(file.key)}</span>
+                <FiDownload aria-hidden="true" className="downloadButtonCue" />
+              </a>
+            ))}
             <a
               className="downloadButton downloadButtonSecondary"
-              href={downloads.portfolio.href}
-              download={downloads.portfolio.filename}
+              href={portfolioDownload.href}
+              download={portfolioDownload.filename}
             >
               <FiBriefcase aria-hidden="true" className="downloadButtonIcon" />
               <span>{t("downloadPortfolio")}</span>

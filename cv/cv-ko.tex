@@ -1,0 +1,72 @@
+\documentclass[10pt]{article}
+\input{cv-style}
+\titleformat{\section}{\large\bfseries}{}{0pt}{}[{\vspace{-3pt}\titlerule[0.7pt]}]
+\linespread{1.04}
+\hypersetup{pdftitle={최인렬 - 이력서 (Korean)},pdfauthor={Inryeol Choi}}
+\begin{document}
+\newgeometry{top=11mm,bottom=9mm,left=16mm,right=16mm}
+
+\cvheading{최인렬 \normalsize\mdseries Inryeol Choi}{서울 \sep \href{mailto:dlsfuf0316@gmail.com}{\underline{dlsfuf0316@gmail.com}} \sep \href{https://github.com/InryeolChoi}{\underline{github.com/InryeolChoi}} \sep \href{https://inryeolchoi.github.io}{\underline{inryeolchoi.github.io}}}
+
+\section{요약}
+백엔드와 데이터베이스 엔진을 개발합니다. Rust로 구현한 OakDB에서 페이지 참조를 256개씩 묶어 공유하도록 변경해 단일 스레드 처리량을 초당 135건에서 332건으로 높였습니다(Mac M3, 4 GiB DB, 6회 중앙값). 삼일회계법인에서는 Java/Kotlin 로직과 데이터 흐름을 검토합니다.
+
+\section{경력}
+\entry{IT 감사, Associate}{2025.04 -- 현재}{삼일회계법인 (PwC Korea)}{서울}
+\begin{itemize}
+  \item 이커머스·핀테크 등 약 14개 클라이언트 환경에서 거래 흐름, 시스템 구조, 통제 design test 분석 및 설계 지원
+  \item Java·Kotlin 코드 로직과 GitHub, GitLab, Bitbucket 저장소의 변경 이력을 검토하며 시스템 동작 구조 분석
+  \item 거래 데이터 흐름 분석과 데이터 정합성 검증으로 주요 처리 구조와 통제 포인트 파악
+\end{itemize}
+\entry{IT 감사, 인턴}{2024.10 -- 2025.04}{삼일회계법인 (PwC Korea)}{서울}
+\begin{itemize}
+  \item 시스템 운영 프로세스를 따라가며 업무 처리 구조와 주요 통제 포인트 파악
+  \item Java 코드 로직과 GitHub commit 로그를 검토하며 시스템 동작 방식과 변경 이력 이해
+\end{itemize}
+
+\section{프로젝트}
+\entry{AgentTrap -- AI 에이전트 보안 테스트}{2026.10}{Python, Daytona, Nosana, Streamlit}{github.com/InryeolChoi/agenttrap}
+\begin{itemize}
+  \item 2인 팀으로 보안과 업무 완료를 분리해 평가하는 프롬프트 인젝션 게임의 문제 정의와 판정 기준 설계
+  \item 정상 입력 Baseline과 공격 입력을 비교하고, 차단된 도구 호출은 실행이 아닌 시도로 구분해 기록
+\end{itemize}
+\entry{심심조각 -- Spring Boot 백엔드}{}{Spring Boot, Java, MySQL, Redis, JWT}{감정 기록 기반 일기 서비스}
+\begin{itemize}
+  \item Google, Apple 소셜 로그인과 JWT 재발급 흐름 구현, 토큰 상태는 Redis로 분리
+  \item 일기 CRUD와 월별 기록 조회 API를 구성하고 AI 편지, 월간 리포트를 하나의 서비스 흐름으로 연결
+  \item 외부 AI API 응답 형식 차이를 분석해 파싱 로직을 수정하고 테스트 케이스로 검증
+\end{itemize}
+\entry{열렬히.뛰기 -- 개인 블로그}{}{Go, SQLite}{단일 바이너리 공개 화면·Admin 편집기}
+\begin{itemize}
+  \item 노션과 GitHub의 학습 기록 1,400여 편을 이관하고, 재이관 시 결과가 수렴하도록 보정 규칙을 코드로 관리
+  \item 서버 DB를 정본으로 두고 배포와 DB 교체를 분리, 백업과 업로드 가드 구성
+\end{itemize}
+\entry{ft\_malloc / ft\_irc / minishell / transcendence}{2023 -- 2024}{C, C++, mmap, pthread, kqueue, Django REST Framework, Docker}{42서울}
+\begin{itemize}
+  \item zone별 할당·분할·병합과 mutex 기반 동시성, 실패 안전한 munmap 처리를 갖춘 메모리 할당자 구현
+  \item kqueue 기반 이벤트 구조의 IRC 서버와 pipe, fork, dup2, execve로 명령을 연결하는 쉘 구현
+  \item 42 OAuth, JWT, 이메일 기반 2차 인증과 PostgreSQL, Docker Compose 실행 환경 구성
+\end{itemize}
+
+\section{학력}
+\entry{동국대학교}{서울}{경영정보학과 주전공, 통계학과 복수전공}{2018.03 -- 2025.02}
+\begin{itemize}
+  \item 주요 수강: 비즈니스프로그래밍, 클라우드컴퓨팅서비스, 빅데이터와비즈니스애널리틱스, 회귀분석, 데이터마이닝
+\end{itemize}
+\entry{42서울}{서울}{프로젝트 기반 소프트웨어 개발 과정 (C/C++ 시스템 프로그래밍)}{2023.03 -- 2024.10}
+
+\section{수상}
+\oneline{Daytona HackSprint Seoul 2026 -- 2위 (참가자 투표) \mdseries\sep AgentTrap, AI Builders 주최}{2026.10}
+
+\section{자격증}
+\oneline{정보처리기사}{2026.09}
+\oneline{빅데이터분석기사}{2024.12}
+\oneline{SQL 개발자 (SQLD)}{2021.12}
+
+\section{기술}
+\skill{언어}{Rust, Java, Go, C, C++, Python, Kotlin (코드 리딩)}
+\skill{백엔드·데이터}{Spring Boot, Spring Security, JPA, Django REST Framework, MySQL, PostgreSQL, Redis}
+\skill{인프라}{Docker, Docker Compose, Nginx, Linux, Git}
+\skill{기타}{카투사 미8군 통역·행정 지원 (2020.09 -- 2022.03), 영어·스페인어}
+
+\end{document}

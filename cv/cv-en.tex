@@ -1,0 +1,69 @@
+\documentclass[10pt]{article}
+\input{cv-style}
+\hypersetup{pdftitle={Inryeol Choi - CV (English)},pdfauthor={Inryeol Choi}}
+\begin{document}
+
+\cvheading{Inryeol Choi}{Seoul, South Korea \sep \href{mailto:dlsfuf0316@gmail.com}{\underline{dlsfuf0316@gmail.com}} \sep \href{https://github.com/InryeolChoi}{\underline{github.com/InryeolChoi}} \sep \href{https://inryeolchoi.github.io}{\underline{inryeolchoi.github.io}}}
+
+\section{Summary}
+Backend developer building OakDB, a key-value database in Rust. Grouping page references into shared chunks of 256 raised throughput from 135 to 332 commits per second (M3 Mac, 4 GiB database, one thread, median of six runs). At PwC Korea, I review Java/Kotlin logic and trace transaction data flows.
+
+\section{Experience}
+\entry{IT Audit Associate}{April 2025 -- Present}{PwC Korea (Samil PwC)}{Seoul, South Korea}
+\begin{itemize}
+  \item Supported control design test analysis across about 14 client environments, including e-commerce and fintech
+  \item Reviewed Java/Kotlin logic and change histories in GitHub, GitLab, and Bitbucket to trace system behavior
+  \item Analyzed transaction data flows and validated data consistency to map processing structures and control points
+\end{itemize}
+\entry{IT Audit Intern}{October 2024 -- April 2025}{PwC Korea (Samil PwC)}{Seoul, South Korea}
+\begin{itemize}
+  \item Followed system operation processes to identify processing structures and key control points
+  \item Reviewed Java logic and GitHub commit logs to understand system behavior and change history
+\end{itemize}
+
+\section{Projects}
+\entry{AgentTrap -- AI agent security testing}{October 2026}{Python, Daytona, Nosana, Streamlit}{github.com/InryeolChoi/agenttrap}
+\begin{itemize}
+  \item Two-person team; designed a prompt-injection game scoring security and task completion separately
+  \item Compared a normal baseline with the attack and logged blocked tool calls as attempts, not executions
+\end{itemize}
+\entry{Simsimjogak -- Spring Boot backend}{}{Spring Boot, Java, MySQL, Redis, JWT}{Emotion-based diary service}
+\begin{itemize}
+  \item Implemented Google and Apple social login with a JWT refresh flow, separating token state into Redis
+  \item Built diary CRUD and monthly record APIs, linking AI letters and monthly reports into one service flow
+  \item Diagnosed external AI API response mismatches, fixed the parsing logic, and verified it with test cases
+\end{itemize}
+\entry{Yeolryeolhi.Ttwigi -- Personal blog}{}{Go, SQLite}{Single-binary site and admin editor}
+\begin{itemize}
+  \item Migrated 1,400+ notes from Notion and GitHub; codified correction rules so repeated imports converge
+  \item Made the server DB authoritative, separating deploys from DB replacement, with backups and upload guards
+\end{itemize}
+\entry{ft\_malloc / ft\_irc / minishell / transcendence}{2023 -- 2024}{C, C++, mmap, pthread, kqueue, Django REST Framework, Docker}{42 Seoul}
+\begin{itemize}
+  \item Built a thread-safe mmap allocator with zone-based splitting and coalescing, and failure-safe munmap handling
+  \item Built an event-driven IRC server (kqueue) and a Unix shell with pipe, fork, dup2, and execve
+  \item Implemented 42 OAuth, JWT, and email-based 2FA with PostgreSQL and Docker Compose in transcendence
+\end{itemize}
+
+\section{Education}
+\entry{Dongguk University}{Seoul, South Korea}{Management Information Systems (Major), Statistics (Double Major)}{March 2018 -- February 2025}
+\begin{itemize}
+  \item Coursework: Business Programming, Cloud Computing, Big Data Analytics, Regression Analysis, Data Mining
+\end{itemize}
+\entry{42 Seoul}{Seoul, South Korea}{Software engineering program (C/C++ systems programming)}{March 2023 -- October 2024}
+
+\section{Awards}
+\oneline{Daytona HackSprint Seoul 2026 -- 2nd Place (participant vote) \mdseries\sep AgentTrap, AI Builders}{October 2026}
+
+\section{Certifications}
+\oneline{Engineer Information Processing}{September 2026}
+\oneline{Big Data Analysis Engineer}{December 2024}
+\oneline{SQL Developer (SQLD)}{December 2021}
+
+\section{Skills}
+\skill{Languages}{Rust, Java, Go, C, C++, Python, Kotlin (reading)}
+\skill{Backend \& Data}{Spring Boot, Spring Security, JPA, Django REST Framework, MySQL, PostgreSQL, Redis}
+\skill{Infrastructure}{Docker, Docker Compose, Nginx, Linux, Git}
+\skill{Other}{KATUSA, Eighth Army interpretation and admin support (2020--2022); English (fluent), Spanish}
+
+\end{document}

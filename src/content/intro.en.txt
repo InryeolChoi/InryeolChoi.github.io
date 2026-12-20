@@ -1,3 +1,3 @@
 Hello, I’m Inryeol Choi. I use AI in development while working to understand how things operate and verify the results myself. Studying data analysis at university sparked my interest in the systems behind data, and systems programming projects at 42 Seoul helped me build a foundation in computer science.
 
-As AI makes implementation faster, I believe it becomes even more important to explain why code works and spot incorrect results. I focus on designing backend and database flows myself, then checking the outcome through tests and real behavior. I want to use powerful tools while remaining accountable for the decisions and quality behind what I build.
+I’m building OakDB, a key-value database in Rust. To find out why writes slowed as the database grew, I measured tree cloning and disk synchronization separately. I then changed how the tree shares pages and tested how the gains varied with thread count.

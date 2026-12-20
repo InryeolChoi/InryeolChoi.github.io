@@ -755,6 +755,21 @@ def build_portfolio(styles: dict[str, ParagraphStyle]) -> None:
     story.extend(section_title("주요 프로젝트", styles))
     story.append(
         project_card(
+            "OakDB",
+            "Rust 키값 데이터베이스 엔진 | github.com/InryeolChoi/Oakdb",
+            "Mac M3에서 4 GiB DB의 단일 스레드 처리량을 초당 135건에서 332건으로 높였습니다.",
+            [
+                ("문제", "DB가 커질수록 커밋 시 트리의 페이지 참조를 복사하는 비용이 커졌습니다. Mac M3에서 4 GiB DB를 단일 스레드로 처리할 때는 복제 시간이 디스크 동기화 시간보다 길었습니다."),
+                ("구현", "페이지 256개를 한 묶음으로 공유하고, 처음 변경하는 묶음만 복사하도록 트리 구조를 바꿨습니다. 묶음 복사 비용까지 반영하기 위해 전체 커밋 처리량을 비교했습니다."),
+                ("해석", "64스레드에서는 여러 커밋이 복제 비용을 나눠 부담해 개선 폭이 작았습니다."),
+            ],
+            ["64스레드에서 초당 5,487건 → 6,410건", "벤치마크 0020·0021의 6회 측정 중앙값"],
+            ["Rust", "Copy-on-write", "Group commit"],
+            styles,
+        )
+    )
+    story.append(
+        project_card(
             "AgentTrap",
             "AI 에이전트 보안 / 프롬프트 인젝션 | github.com/InryeolChoi/agenttrap",
             "이메일에 공격 문구를 넣어 AI Defender의 보안과 원래 요약 업무 수행을 함께 시험하는 인터랙티브 프로젝트입니다.",
@@ -986,6 +1001,21 @@ def build_portfolio_en(styles: dict[str, ParagraphStyle]) -> None:
     story.extend(section_title("Representative Projects", styles))
     story.append(
         project_card(
+            "OakDB",
+            "Key-value database engine in Rust | github.com/InryeolChoi/Oakdb",
+            "Single-thread throughput rose from 135 to 332 commits per second on an M3 Mac with a 4 GiB database.",
+            [
+                ("Problem", "Copying page references at commit time grew more expensive as the database grew. With one thread and a 4 GiB database on an M3 Mac, cloning took longer than syncing to disk."),
+                ("Implementation", "I grouped page references into shared chunks of 256 and copied each chunk on its first write. I measured end-to-end throughput to include the cost of copying modified chunks."),
+                ("Analysis", "With 64 threads, commits shared the cloning cost across a batch, so the gain was smaller."),
+            ],
+            ["64 threads: 5,487 to 6,410 commits per second", "Median of six runs in benchmarks 0020 and 0021"],
+            ["Rust", "Copy-on-write", "Group commit"],
+            styles,
+        )
+    )
+    story.append(
+        project_card(
             "AgentTrap",
             "AI Agent Security / Prompt Injection | github.com/InryeolChoi/agenttrap",
             "An interactive playground where users inject instructions into an email to test an AI Defender's security and its ability to complete the original summary task.",
@@ -1183,8 +1213,7 @@ def main() -> None:
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     register_fonts()
     styles = make_styles()
-    build_cv(styles)
-    build_cv_en(styles)
+    # CVs are built from LaTeX sources in cv/ by scripts/build_cv.py.
     build_portfolio(styles)
     build_portfolio_en(styles)
 
