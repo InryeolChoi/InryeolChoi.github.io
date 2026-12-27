@@ -47,7 +47,7 @@ function App() {
       const resolved = theme === "system" ? (media.matches ? "dark" : "light") : theme;
       document.documentElement.dataset.theme = resolved;
       document.documentElement.style.colorScheme = resolved;
-      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#0b1220" : "#ffffff");
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--bg").trim());
     };
     updateTheme();
     localStorage.setItem("theme_mode_v1", theme);
@@ -124,6 +124,8 @@ function App() {
                   <dt>{skill.label}</dt><dd>{skill.value}</dd>
                 </div>)}
               </dl>
+              <p className="command"><span aria-hidden="true">$ </span>cat interests</p>
+              <p className="interests">{profile.interests[locale]}</p>
             </div>
           </div>
         </section>
@@ -196,12 +198,6 @@ function App() {
           <div className="footer-links">
             <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
             {profile.links.slice(0, 2).map(link => <ExternalLink key={link.url} {...link} />)}
-          </div>
-          <div className="actions">
-            <Download locale="ko" kind="cv" label="CV · KO" />
-            <Download locale="en" kind="cv" label="CV · EN" />
-            <Download locale="ko" kind="portfolio" label="Portfolio · KO" />
-            <Download locale="en" kind="portfolio" label="Portfolio · EN" />
           </div>
         </div>
       </footer>
