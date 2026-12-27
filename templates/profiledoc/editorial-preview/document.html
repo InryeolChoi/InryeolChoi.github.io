@@ -1,0 +1,78 @@
+{{define "document"}}
+<!doctype html>
+<html lang="{{.Locale}}">
+<head>
+  <meta charset="utf-8">
+  <title>{{index .Profile.Name .Locale}} | {{.Title}}</title>
+  <link rel="stylesheet" href="print.css">
+</head>
+<body class="{{.Kind}}">
+<main>
+  <header class="masthead">
+    <div class="identity">
+      <h1>{{index .Profile.Name .Locale}}</h1>
+      <p class="direction" lang="en">{{.Profile.Direction}}</p>
+    </div>
+    <div class="identity-detail">
+      <p class="document-type">{{.Title}}</p>
+      <p class="contact">{{.Profile.Email}}</p>
+    </div>
+  </header>
+  <section class="profile">
+    <h2>{{.ProfileTitle}}</h2>
+    <p class="description">{{index .Profile.DocumentSummary .Locale}}</p>
+    {{if not .SkillsTitle}}{{template "skills" .}}{{end}}
+  </section>
+  {{if eq .Kind "cv"}}
+    <section class="technical-skills">
+      <h2>{{.SkillsTitle}}</h2>
+      {{template "skills" .}}
+    </section>
+    <section class="selected-project">
+      <h2>{{.ProjectsTitle}}</h2>
+      {{template "cv-projects" .}}
+    </section>
+    {{if .Credentials}}
+      <div class="continuation selected-project">
+        {{template "cv-projects" .Continuation}}
+        {{template "career" .}}
+        {{template "credentials" .}}
+      </div>
+    {{else}}
+      {{template "career" .}}
+    {{end}}
+  {{else}}
+    <section class="project-section">
+      <h2>{{.ProjectsTitle}}</h2>
+      {{template "project-grid" .}}
+    </section>
+    {{if .NextProjects}}
+      <div class="continuation">{{template "project-grid" .Continuation}}</div>
+      <div class="continuation">
+        {{template "career" .}}
+        {{template "credentials" .}}
+      </div>
+    {{end}}
+  {{end}}
+</main>
+</body>
+</html>
+{{end}}
+
+{{define "credentials"}}
+<section class="credentials">
+  <h2>{{.CredentialsTitle}}</h2>
+  <ul>
+    {{range .Credentials}}
+    <li><strong>{{index .Title $.Locale}}</strong> <span class="separator">|</span> {{.Period}}{{with index .Detail $.Locale}} <span class="separator">·</span> {{.}}{{end}}</li>
+    {{end}}
+  </ul>
+</section>
+{{end}}
+
+
+{{define "skills"}}
+<dl class="skills">
+  {{range .Profile.Skills}}<div><dt>{{.Label}}:</dt> <dd>{{.Value}}</dd></div>{{end}}
+</dl>
+{{end}}

@@ -1,0 +1,16 @@
+{{define "project-grid"}}
+<div class="project-grid">
+  {{range .Projects}}
+  <article class="project">
+    <h3>{{index .Title $.Locale}}</h3>
+    <p class="date">{{index .Period $.Locale}}</p>
+    <p class="description">{{index .Summary $.Locale}}</p>
+    <p class="stack">{{join .Stack " / "}}</p>
+    <ul>
+      {{range index .Bullets $.Locale}}<li>{{.}}</li>{{end}}
+    </ul>
+    {{with index .Note $.Locale}}<p class="project-note">{{.}}</p>{{end}}
+  </article>
+  {{end}}
+</div>
+{{end}}

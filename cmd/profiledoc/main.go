@@ -37,6 +37,7 @@ type project struct {
 	Stack   []string
 	Summary localized
 	Bullets localizedList
+	Note    localized
 	Links   []link
 	CV      bool
 }
@@ -78,6 +79,7 @@ type profile struct {
 	DocumentSummary localized
 	Links           []link
 	Skills          []skill
+	Interests       localized
 	Documents       map[string]map[string]string
 	Projects        []project
 	Career          []role
@@ -111,11 +113,47 @@ var texEscaper = strings.NewReplacer(
 func main() {
 	out := flag.String("out", "public/downloads", "PDF output directory")
 	pdfOnly := flag.Bool("pdf-only", false, "skip the Vite site build")
+	previewOut := flag.String("preview-out", "", "generate only the two Korean editorial first-page previews in this directory")
+	editorialOut := flag.String("editorial-out", "", "generate the four approved editorial PDFs in this directory")
+	previewFonts := flag.String("preview-fonts", "", "directory containing the static Noto Sans KR and Inter preview fonts")
+	chrome := flag.String("chrome", "chromium", "Chromium executable for the previews")
 	flag.Parse()
-	if err := run(*out, *pdfOnly); err != nil {
+	var err error
+	if *previewOut != "" && *editorialOut != "" {
+		err = errors.New("choose either -preview-out or -editorial-out")
+	} else if *editorialOut != "" {
+		err = runEditorial(*editorialOut, *previewFonts, *chrome, false)
+	} else if *previewOut != "" {
+		err = runEditorial(*previewOut, *previewFonts, *chrome, true)
+	} else {
+		err = run(*out, *pdfOnly)
+	}
+	if err != nil {
 		fmt.Fprintln(os.Stderr, err)
 		os.Exit(1)
 	}
+}
+
+func loadProfile() (profile, error) {
+	input, err := os.Open("profile/profile.json")
+	if err != nil {
+		return profile{}, err
+	}
+	defer input.Close()
+	var data profile
+	decoder := json.NewDecoder(input)
+	decoder.DisallowUnknownFields()
+	if err := decoder.Decode(&data); err != nil {
+		return profile{}, err
+	}
+	if err := decoder.Decode(new(any)); err != io.EOF {
+		return profile{}, errors.New("profile.json must contain one JSON object")
+	}
+	if err := data.validate(); err != nil {
+		return profile{}, err
+	}
+
+	return data, nil
 }
 
 func run(out string, pdfOnly bool) error {
@@ -123,21 +161,8 @@ func run(out string, pdfOnly bool) error {
 		return errors.New("use -pdf-only with a custom -out directory")
 	}
 
-	input, err := os.Open("profile/profile.json")
+	data, err := loadProfile()
 	if err != nil {
-		return err
-	}
-	defer input.Close()
-	var data profile
-	decoder := json.NewDecoder(input)
-	decoder.DisallowUnknownFields()
-	if err := decoder.Decode(&data); err != nil {
-		return err
-	}
-	if err := decoder.Decode(new(any)); err != io.EOF {
-		return errors.New("profile.json must contain one JSON object")
-	}
-	if err := data.validate(); err != nil {
 		return err
 	}
 

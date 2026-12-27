@@ -1,0 +1,39 @@
+{{define "career"}}
+<section class="career">
+  <h2>{{.CareerTitle}}</h2>
+  <h3 class="company">{{index .Profile.Company .Locale}}</h3>
+  {{range .Profile.Career}}
+  <article class="role">
+    <div class="role-heading">
+      <h4>{{index .Title $.Locale}}</h4>
+      <p class="date">{{index .Period $.Locale}}</p>
+    </div>
+    <p>{{index .Summary $.Locale}}</p>
+    {{if .Cases}}
+    <ul class="audit-cases">
+      {{range .Cases}}{{if or (eq $.Kind "portfolio") (not .PortfolioOnly)}}
+      <li><strong>{{index .Title $.Locale}}</strong><span class="separator"> · </span>{{index .Summary $.Locale}}</li>
+      {{end}}{{end}}
+    </ul>
+    {{end}}
+  </article>
+  {{end}}
+</section>
+{{end}}
+
+{{define "cv-projects"}}
+{{range .Projects}}
+<article>
+  <div class="role-heading">
+    <h3>{{index .Title $.Locale}}</h3>
+    <p class="date">{{index .Period $.Locale}}</p>
+  </div>
+  <p class="description">{{index .Summary $.Locale}}</p>
+  <p class="stack">{{join .Stack " / "}}</p>
+  <ul>
+    {{range index .Bullets $.Locale}}<li>{{.}}</li>{{end}}
+  </ul>
+  {{with index .Note $.Locale}}<p class="project-note">{{.}}</p>{{end}}
+</article>
+{{end}}
+{{end}}
