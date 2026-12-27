@@ -69,10 +69,11 @@ section { margin-top: 18pt; }
 .identity-detail { flex-shrink: 0; text-align: right; }
 .document-type { margin-bottom: 5pt; font-size: 10.5pt; font-weight: 600; }
 .contact { font-size: 9pt; color: var(--secondary); }
+a { color: var(--accent); text-decoration: none; }
 .separator { color: var(--secondary); }
 .skills { margin-top: 7pt; }
 .skills div { display: flex; align-items: baseline; gap: 6pt; }
-.skills dt { flex: 0 0 77pt; font-weight: 600; }
+.skills dt { flex: 0 0 84pt; font-weight: 600; }
 .date, .stack, .project-note { color: var(--secondary); font-size: 9pt; line-height: 1.4; }
 .company { margin-bottom: 5pt; }
 .role + .role { margin-top: 11pt; }
@@ -86,6 +87,7 @@ section { margin-top: 18pt; }
 .project .stack { margin-top: 3pt; }
 .project ul { margin-top: 5pt; }
 .project-note { margin-top: 5pt; }
+.project-links { margin-top: 4pt; font-size: 9pt; font-weight: 600; }
 
 
 .cv .masthead { display: block; }
@@ -100,3 +102,7 @@ section { margin-top: 18pt; }
 .selected-project article { break-inside: avoid; }
 .selected-project article + article { margin-top: 12pt; }
 .credentials li { break-inside: avoid; }
+.portfolio .skills { display: grid; grid-template-columns: 1.25fr 1fr; gap: 0 7mm; }
+.portfolio .project { font-size: 10pt; }
+.portfolio .project-section { margin-top: 14pt; }
+.cv .identity-detail { display: flex; gap: 14pt; }

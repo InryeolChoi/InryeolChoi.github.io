@@ -16,6 +16,7 @@
     <div class="identity-detail">
       <p class="document-type">{{.Title}}</p>
       <p class="contact">{{.Profile.Email}}</p>
+      <p class="contact">{{range $i, $l := .HeaderLinks}}{{if $i}} <span class="separator">|</span> {{end}}<a href="{{$l.URL}}">{{bare $l.URL}}</a>{{end}}</p>
     </div>
   </header>
   <section class="profile">

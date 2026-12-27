@@ -7,9 +7,10 @@
     <p class="description">{{index .Summary $.Locale}}</p>
     <p class="stack">{{join .Stack " / "}}</p>
     <ul>
-      {{range index .Bullets $.Locale}}<li>{{.}}</li>{{end}}
+      {{range or (index .Detail $.Locale) (index .Bullets $.Locale)}}<li>{{.}}</li>{{end}}
     </ul>
     {{with index .Note $.Locale}}<p class="project-note">{{.}}</p>{{end}}
+    <p class="project-links">{{range $i, $l := .Links}}{{if $i}} <span class="separator">|</span> {{end}}<a href="{{$l.URL}}">{{$l.Label}}</a>{{end}}</p>
   </article>
   {{end}}
 </div>

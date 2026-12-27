@@ -38,6 +38,17 @@ func (v editorialPreview) Continuation() editorialPreview {
 	return v
 }
 
+// HeaderLinks returns the GitHub profile and personal website for the masthead.
+func (v editorialPreview) HeaderLinks() []link {
+	var selected []link
+	for _, l := range v.Profile.Links {
+		if l.Label == "GitHub" || l.Label == "Website" {
+			selected = append(selected, link{l.Label, strings.TrimSuffix(l.URL, "/")})
+		}
+	}
+	return selected
+}
+
 func editorialViews(data profile, credentials []credential, previewsOnly bool) []editorialPreview {
 	var selected []project
 	for _, p := range data.Projects {
@@ -112,6 +123,17 @@ func runEditorial(out, fontDir, chrome string, previewsOnly bool) error {
 		return err
 	}
 	data.Career = draft.Career
+	links := make(map[string][]link)
+	for _, p := range data.Projects {
+		links[p.ID] = p.Links
+	}
+	for i := range draft.Projects {
+		p := &draft.Projects[i]
+		p.Links = links[p.ID]
+		if len(p.Links) == 0 {
+			return fmt.Errorf("no links in profile.json for project %q", p.ID)
+		}
+	}
 	data.Projects = draft.Projects
 	if fontDir == "" {
 		return fmt.Errorf("-preview-fonts must point to a folder with the 400, 600, and 700 TTF weights for Noto Sans KR and Inter")
@@ -121,7 +143,7 @@ func runEditorial(out, fontDir, chrome string, previewsOnly bool) error {
 		return err
 	}
 	directory := "templates/profiledoc/editorial-preview"
-	layout, err := template.New("preview").Funcs(template.FuncMap{"join": strings.Join}).ParseGlob(filepath.Join(directory, "*.html"))
+	layout, err := template.New("preview").Funcs(template.FuncMap{"join": strings.Join, "bare": func(s string) string { return strings.TrimPrefix(s, "https://") }}).ParseGlob(filepath.Join(directory, "*.html"))
 	if err != nil {
 		return err
 	}
