@@ -1,0 +1,821 @@
+{
+  "name": {
+    "ko": "최인렬",
+    "en": "Inryeol Choi"
+  },
+  "direction": "Backend / AI Agents / Systems",
+  "tagline": "Build for people. Engineer beyond what they see.",
+  "location": {
+    "ko": "서울, 대한민국",
+    "en": "Seoul, South Korea"
+  },
+  "email": "dlsfuf0316@gmail.com",
+  "company": {
+    "ko": "삼일회계법인",
+    "en": "Samil PwC"
+  },
+  "webIntro": {
+    "ko": [
+      "궁금한 것이 생기면 깊이 파고드는 것을 좋아합니다.",
+      "데이터 분석과 AI에서 시작한 관심은 데이터를 다루는 엔지니어링으로, 다시 백엔드와 시스템 프로그래밍으로 이어졌습니다. 최근에는 AI 에이전트가 복잡한 작업을 정확하게 수행할 수 있도록 실행 환경과 검증 구조를 설계하는 데 관심을 두고 있습니다.",
+      "AI 덕분에 무언가를 만드는 일은 쉬워졌지만, 무엇이 올바른 구현인지 판단하고 그 결과에 책임지는 일은 여전히 중요하다고 생각합니다. 그래서 새로운 기술을 배우고, 직접 실험하며, 사용자에게 보이지 않는 부분까지 이해하려고 합니다.",
+      "사람들이 막연하게 상상했던 아이디어를 실제 제품으로 구현하고 싶습니다. 사람들이 꾸준히 사용하는 제품, 기술적으로도 오래 발전할 수 있는 제품을 만들기 위해 고민합니다."
+    ],
+    "en": [
+      "I'm curious by nature and tend to go deep into things that interest me.",
+      "My interests have evolved from data analytics and AI to data engineering, backend development, and systems programming. Lately, I've been exploring how to make AI agents more reliable, especially when they need to handle complex tasks.",
+      "AI makes building software easier, but knowing what to build, making sound technical decisions, and taking responsibility for the result still matter. That's why I keep learning and experimenting, even with the parts of software that users never see.",
+      "I want to turn ideas that are difficult to realize into products people genuinely enjoy using, built on technical foundations that allow them to evolve."
+    ]
+  },
+  "documentSummary": {
+    "ko": "백엔드, 시스템 프로그래밍 및 AI 에이전트에 관심을 두고 있습니다. 기술의 내부 동작을 이해하고 실험을 통해 기술적 판단의 근거를 확보하는 것을 중요하게 생각합니다. 사용자가 지속적으로 이용할 수 있는 제품과 이를 뒷받침하는 안정적인 시스템을 만들고자 합니다.",
+    "en": "My interests lie in backend engineering, systems programming, and AI agents. I value understanding how systems work and using experimentation to inform technical decisions. I aim to build reliable software that people find useful and continue to use."
+  },
+  "links": [
+    {
+      "label": "GitHub",
+      "url": "https://github.com/InryeolChoi"
+    },
+    {
+      "label": "Blog",
+      "url": "https://inquieto.dev/"
+    },
+    {
+      "label": "Website",
+      "url": "https://inryeolchoi.github.io/"
+    }
+  ],
+  "skills": [
+    {
+      "label": "Server",
+      "value": "Java / Spring Boot, Python, Go"
+    },
+    {
+      "label": "Foundations",
+      "value": "C, C++, Rust, R"
+    },
+    {
+      "label": "Infra",
+      "value": "GCP, AWS, PostgreSQL"
+    },
+    {
+      "label": "Frontend",
+      "value": "Next.js, SwiftUI"
+    }
+  ],
+  "documents": {
+    "ko": {
+      "cv": "inryeol-choi-cv.pdf",
+      "portfolio": "inryeol-choi-portfolio.pdf"
+    },
+    "en": {
+      "cv": "inryeol-choi-cv-en.pdf",
+      "portfolio": "inryeol-choi-portfolio-en.pdf"
+    }
+  },
+  "projects": [
+    {
+      "id": "oakdb",
+      "title": {
+        "ko": "OakDB",
+        "en": "OakDB"
+      },
+      "period": {
+        "ko": "2026.10 – 현재",
+        "en": "Oct 2026 – Present"
+      },
+      "stack": [
+        "Rust",
+        "B+Tree",
+        "WAL"
+      ],
+      "summary": {
+        "ko": "동시 쓰기와 장애 복구를 구현한 키값 데이터베이스.",
+        "en": "A key-value database with concurrent writes and crash recovery."
+      },
+      "bullets": {
+        "ko": [
+          "B+Tree와 Slotted Page로 데이터 저장 구조를 구현했습니다.",
+          "WAL과 그룹 커밋으로 트랜잭션 기록과 장애 복구를 구현했습니다.",
+          "페이지 참조를 공유해 M3 Mac의 4 GiB DB 단일 스레드 처리량을 초당 135건에서 332건(2.46배)으로 높였습니다(6회 중앙값)."
+        ],
+        "en": [
+          "Implemented storage with a B+ tree and slotted pages.",
+          "Implemented transaction logging and recovery with WAL and group commit.",
+          "Shared page references to raise single-thread throughput 2.46× (135 to 332 commits/s, 4 GiB database, M3 Mac, median of six runs)."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/Oakdb"
+        },
+        {
+          "label": "Benchmark",
+          "url": "https://github.com/InryeolChoi/Oakdb/blob/main/docs/benchmarks/0021-chunked-tree.md"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "breakdoze",
+      "title": {
+        "ko": "Breakdoze (히든라운지)",
+        "en": "Breakdoze"
+      },
+      "period": {
+        "ko": "2026.09 – 2026.12 (V2 출시)",
+        "en": "Sep–Dec 2026 (V2 release)"
+      },
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+        "Three.js",
+        "AWS Lightsail"
+      ],
+      "summary": {
+        "ko": "공항에서 출발해 여행지를 둘러보는 3D 가상 여행 서비스.",
+        "en": "A 3D virtual travel service that starts at an airport and leads to explorable destinations."
+      },
+      "bullets": {
+        "ko": [
+          "공항에서 주사위를 던져 항공권을 받고, Three.js 여행지에 입장하는 흐름을 연결했습니다.",
+          "Spring과 PostgreSQL로 여행지 목록, 여행 세션 및 회원 접근 정책을 관리했습니다.",
+          "실제 백엔드에서 여행 흐름을 통합 검증하고 V2를 AWS Lightsail에 출시했습니다."
+        ],
+        "en": [
+          "Connected airport dice rolls and ticket issuance to Three.js destinations.",
+          "Used Spring and PostgreSQL to manage the destination catalog, travel sessions, and member access policies.",
+          "Verified the travel flow against the real backend and released V2 on AWS Lightsail."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/breakdoze"
+        },
+        {
+          "label": "Live",
+          "url": "https://breakdoze.com/"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "blog",
+      "title": {
+        "ko": "열렬히.뛰기",
+        "en": "열렬히.뛰기 (Inquieto)"
+      },
+      "period": {
+        "ko": "2026.08 – 2026.09 · 운영 중",
+        "en": "Aug–Sep 2026 · In operation"
+      },
+      "stack": [
+        "Go",
+        "SQLite",
+        "Markdown"
+      ],
+      "summary": {
+        "ko": "학습 기록을 읽고 편집할 수 있는 기술 블로그.",
+        "en": "A technical blog with a public site and an editor for study notes."
+      },
+      "bullets": {
+        "ko": [
+          "노션 노트 1,400여 편을 옮기고 카테고리와 내부 링크 변환 규칙을 테스트했습니다.",
+          "공개 화면과 관리자 미리보기에 같은 Markdown 렌더러를 사용했습니다.",
+          "앱 배포와 운영 DB 교체를 분리하고 백업 복구 검증을 자동화했습니다."
+        ],
+        "en": [
+          "Migrated about 1,400 Notion notes and tested category and internal-link conversion rules.",
+          "Shared the Markdown renderer between public pages and admin previews.",
+          "Separated application deployment from database replacement and automated backup recovery checks."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/inchoi_blog"
+        },
+        {
+          "label": "Blog",
+          "url": "https://inquieto.dev/"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "agenttrap",
+      "title": {
+        "ko": "AgentTrap",
+        "en": "AgentTrap"
+      },
+      "period": {
+        "ko": "2026.10",
+        "en": "Oct 2026"
+      },
+      "stack": [
+        "Python",
+        "Streamlit",
+        "Daytona",
+        "Nosana"
+      ],
+      "summary": {
+        "ko": "에이전트가 안전하게 요약 업무를 끝내는지 평가하는 해커톤 데모.",
+        "en": "A hackathon demo that evaluates whether an agent completes a summarization task safely."
+      },
+      "bullets": {
+        "ko": [
+          "2인 팀에서 안전성과 업무 완료를 별도로 판정하는 기준을 설계했습니다.",
+          "격리된 데모에서 차단된 동작과 실제 결과를 구분해 평가했습니다.",
+          "Daytona HackSprint Seoul 2026 참가자 투표에서 2위를 했습니다."
+        ],
+        "en": [
+          "Co-designed separate safety and task-completion criteria on a two-person team.",
+          "Evaluated blocked actions and completed actions separately in a sandboxed demo.",
+          "Placed second in participant voting at Daytona HackSprint Seoul 2026."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/agenttrap"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "snow-pang",
+      "title": {
+        "ko": "Snow Pang: Last Tower",
+        "en": "Snow Pang: Last Tower"
+      },
+      "period": {
+        "ko": "2026.12",
+        "en": "Dec 2026"
+      },
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Socket.IO",
+        "Canvas",
+        "Railway"
+      ],
+      "summary": {
+        "ko": "여러 플레이어가 한 전장에서 첨탑을 지키는 실시간 협동 디펜스.",
+        "en": "A real-time co-op defense game in which players defend a tower on a shared battlefield."
+      },
+      "bullets": {
+        "ko": [
+          "Node.js 서버가 적 이동·폭발·점수를 판정하고 Socket.IO로 경기 상태를 전송합니다.",
+          "최대 6인 입장 흐름을 구성하고 4인 협동 플레이를 시연했습니다.",
+          "Railway에서 실시간 게임 서비스의 배포 리전을 변경했습니다."
+        ],
+        "en": [
+          "Used a Node.js server to resolve enemy movement, explosions, and scoring, then broadcast match state over Socket.IO.",
+          "Implemented support for up to six players and recorded a four-player co-op demo.",
+          "Changed the Railway deployment region for the real-time game service."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/vibeArcade"
+        },
+        {
+          "label": "Live",
+          "url": "https://vibearcade-production.up.railway.app/"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "simsimjogak",
+      "title": {
+        "ko": "심심조각",
+        "en": "Simsimjogak"
+      },
+      "period": {
+        "ko": "2024.10 – 2025.01",
+        "en": "Oct 2024 – Jan 2025"
+      },
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "JWT"
+      ],
+      "summary": {
+        "ko": "감정 일기와 AI 편지·월간 리포트를 잇는 백엔드.",
+        "en": "A backend for an emotion diary, AI letters, and monthly reports."
+      },
+      "bullets": {
+        "ko": [
+          "Google·Apple 로그인과 JWT 재발급을 연결하고 갱신 토큰을 Redis에 저장했습니다.",
+          "일기 CRUD, 날짜별 조회, 월별 작성 건수 API를 구성했습니다.",
+          "일기 데이터를 외부 AI 서비스에 전달하고 편지와 월간 리포트를 MySQL에 저장했습니다."
+        ],
+        "en": [
+          "Connected Google and Apple sign-in to JWT refresh and stored refresh tokens in Redis.",
+          "Built diary CRUD, date-based queries, and monthly entry-count APIs.",
+          "Sent diary data to an AI service and persisted letters and monthly reports in MySQL."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/simsim-server"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "ft_malloc",
+      "title": {
+        "ko": "ft_malloc",
+        "en": "ft_malloc"
+      },
+      "period": {
+        "ko": "2026.05 – 2026.08 (저장소 작업)",
+        "en": "May–Aug 2026 (repository work)"
+      },
+      "stack": [
+        "C",
+        "mmap",
+        "POSIX threads"
+      ],
+      "summary": {
+        "ko": "블록 재사용과 멀티스레드 접근을 지원하는 동적 메모리 할당자.",
+        "en": "A dynamic allocator with block reuse and thread-safe access."
+      },
+      "bullets": {
+        "ko": [
+          "mmap으로 메모리를 확보하고 크기별 영역에서 블록을 분할·병합했습니다.",
+          "뮤텍스로 할당 상태를 보호하고 munmap 실패 시 메타데이터를 유지했습니다.",
+          "macOS와 Linux에서 동작을 확인하고 realloc 및 멀티스레드 스트레스 결과를 기록했습니다."
+        ],
+        "en": [
+          "Mapped memory with mmap and split or coalesced blocks in size-based zones.",
+          "Protected allocator state with mutexes and preserved metadata if munmap failed.",
+          "Documented macOS and Linux validation, including realloc and multithreaded stress tests."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/ft_malloc"
+        }
+      ],
+      "cv": true
+    },
+    {
+      "id": "ft_irc",
+      "title": {
+        "ko": "ft_irc",
+        "en": "ft_irc"
+      },
+      "period": {
+        "ko": "2024.02 – 2024.04",
+        "en": "Feb–Apr 2024"
+      },
+      "stack": [
+        "C++",
+        "Sockets",
+        "kqueue"
+      ],
+      "summary": {
+        "ko": "여러 클라이언트와 채널 상태를 관리하는 IRC 서버.",
+        "en": "An IRC server that manages multiple clients and channel state."
+      },
+      "bullets": {
+        "ko": [
+          "C++ 소켓에 kqueue 기반 이벤트 루프를 연결했습니다.",
+          "접속 상태와 채널 명령을 분리해 입장, 메시지, 채널 모드를 처리했습니다.",
+          "irssi에서 접속과 채널 동작을 재현할 수 있도록 사용 예시를 남겼습니다."
+        ],
+        "en": [
+          "Built a kqueue-based event loop around C++ sockets.",
+          "Separated connection state from channel commands for joins, messages, and modes.",
+          "Documented irssi examples for reproducing connection and channel behavior."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/ByteTalkers/FT_IRC"
+        }
+      ],
+      "cv": false
+    },
+    {
+      "id": "minishell",
+      "title": {
+        "ko": "minishell",
+        "en": "minishell"
+      },
+      "period": {
+        "ko": "2023.09 – 2024.04",
+        "en": "Sep 2023 – Apr 2024"
+      },
+      "stack": [
+        "C",
+        "POSIX",
+        "Readline"
+      ],
+      "summary": {
+        "ko": "명령을 파싱하고 프로세스와 파일 디스크립터를 연결하는 셸.",
+        "en": "A shell that parses commands and connects processes and file descriptors."
+      },
+      "bullets": {
+        "ko": [
+          "토크나이저와 파싱 트리로 인용부호, 환경변수, 리다이렉션을 처리했습니다.",
+          "파이프와 자식 프로세스를 연결해 명령 간 표준 입출력을 전달했습니다.",
+          "빌트인 명령과 heredoc을 구현하고 지원 범위를 문서화했습니다."
+        ],
+        "en": [
+          "Handled quotes, environment variables, and redirection with a tokenizer and parse tree.",
+          "Connected child processes with pipes to pass standard input and output between commands.",
+          "Implemented built-ins and heredocs and documented their supported behavior."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/berryyogurt-minishell/42_minishell"
+        }
+      ],
+      "cv": false
+    },
+    {
+      "id": "transcendence",
+      "title": {
+        "ko": "transcendence",
+        "en": "transcendence"
+      },
+      "period": {
+        "ko": "2024.07 – 2024.08",
+        "en": "Jul–Aug 2024"
+      },
+      "stack": [
+        "Python",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Docker Compose"
+      ],
+      "summary": {
+        "ko": "42서울 웹 프로젝트의 로그인·데이터 저장·실행 환경.",
+        "en": "Authentication, persistence, and runtime setup for a 42 Seoul web project."
+      },
+      "bullets": {
+        "ko": [
+          "42 OAuth를 Django REST API의 JWT 발급·갱신 흐름에 연결했습니다.",
+          "이메일 확인 단계를 2차 인증 흐름에 포함했습니다.",
+          "PostgreSQL과 앱을 Docker Compose로 실행하도록 구성했습니다."
+        ],
+        "en": [
+          "Connected 42 OAuth to JWT issuance and refresh in a Django REST API.",
+          "Added email verification as a second authentication step.",
+          "Configured the application and PostgreSQL to run under Docker Compose."
+        ]
+      },
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/InryeolChoi/transcendence"
+        }
+      ],
+      "cv": false
+    }
+  ],
+  "career": [
+    {
+      "id": "associate",
+      "title": {
+        "ko": "IT 감사 · Associate",
+        "en": "IT Audit Associate"
+      },
+      "period": {
+        "ko": "2025.04 – 현재",
+        "en": "Apr 2025 – Present"
+      },
+      "summary": {
+        "ko": "프로그램 로직, 데이터 흐름, 운영 증적을 검토해 시스템 동작을 확인합니다.",
+        "en": "Review application logic, data flows, and operating evidence to verify system behavior."
+      },
+      "cases": [
+        {
+          "id": "access",
+          "title": {
+            "ko": "건설사 · 계정과 권한 대조",
+            "en": "Construction · Access reconciliation"
+          },
+          "stack": [
+            "Python",
+            "SQL"
+          ],
+          "summary": {
+            "ko": "SQL로 입·퇴사 및 권한 부여·회수 데이터를 추출하고, Python으로 대량의 인사·권한 기록을 비교해 불일치를 식별했습니다.",
+            "en": "Extracted hire, departure, and access grant and revocation records with SQL. Compared large HR and access datasets in Python to identify discrepancies."
+          }
+        },
+        {
+          "id": "orders",
+          "title": {
+            "ko": "글로벌 이커머스 · 주문과 대금 처리",
+            "en": "Global e-commerce · Orders and settlements"
+          },
+          "stack": [
+            "Java",
+            "Kotlin",
+            "Kafka",
+            "RabbitMQ",
+            "API"
+          ],
+          "summary": {
+            "ko": "한국과 대만 백엔드의 주문·대금 처리 로직을 비교하고, Kafka·RabbitMQ 및 API를 경유하는 시스템 간 데이터 흐름을 추적했습니다.",
+            "en": "Compared order and settlement logic across Korean and Taiwanese backends and traced data flow across systems through Kafka, RabbitMQ, and APIs."
+          }
+        },
+        {
+          "id": "releases",
+          "title": {
+            "ko": "기업 시스템 · 배포 이력 대조",
+            "en": "Enterprise systems · Deployment reconciliation"
+          },
+          "stack": [
+            "Linux",
+            "SVN",
+            "FTP"
+          ],
+          "summary": {
+            "ko": "Linux 명령으로 서버의 배포 기록을 추출하고, SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
+            "en": "Extracted deployment records with Linux commands, mapped SVN commits to deployment tickets, and reconciled them against server deployment history."
+          }
+        },
+        {
+          "id": "workflow",
+          "title": {
+            "ko": "이커머스 · 데이터 처리 워크플로우",
+            "en": "E-commerce · Data-processing workflows"
+          },
+          "stack": [
+            "Alteryx"
+          ],
+          "summary": {
+            "ko": "Alteryx 워크플로우의 처리 로직과 실행 파라미터를 분석하고, 프로그램 변경 내역과 최종 수정 일자를 추출·검증했습니다.",
+            "en": "Analyzed Alteryx workflow logic and runtime parameters, then extracted and verified change records and last-modified dates."
+          }
+        },
+        {
+          "id": "audit-ai",
+          "title": {
+            "ko": "AI 기반 IT 감사 대응 용역",
+            "en": "AI-assisted IT audit engagement"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "회계팀의 통제 요구사항과 IT팀의 운영 절차를 분석하고, 운영 증적이 요구사항을 충족하는지 검토할 프롬프트와 판정 기준을 설계했습니다.",
+            "en": "Analyzed accounting controls and IT operating procedures, then designed prompts and evaluation criteria to assess whether operating evidence met the requirements."
+          }
+        },
+        {
+          "id": "database-logs",
+          "title": {
+            "ko": "패션 기업 · 데이터베이스 변경 로그",
+            "en": "Fashion · Database change logs"
+          },
+          "stack": [
+            "Linux",
+            "Database"
+          ],
+          "summary": {
+            "ko": "Linux 환경에서 DML·DDL 변경 로그가 생성되고 저장되는 흐름을 추적하고, 데이터베이스 변경이 어떻게 기록되는지 분석했습니다.",
+            "en": "Traced how DML and DDL change logs were generated and stored in a Linux environment and analyzed how database changes were recorded."
+          }
+        },
+        {
+          "id": "serverless-logs",
+          "title": {
+            "ko": "서버리스 환경 · 오류 추적 검토",
+            "en": "Serverless environment · Error traceability"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "서버리스 환경의 로그 수집 및 오류 처리 구조를 살펴보고, 장애가 발생했을 때 기록으로 원인을 추적할 수 있는지 검토했습니다.",
+            "en": "Reviewed log collection and error handling in a serverless environment to assess whether records could support tracing the cause of a failure."
+          },
+          "portfolioOnly": true
+        }
+      ]
+    },
+    {
+      "id": "intern",
+      "title": {
+        "ko": "IT 감사 · 인턴",
+        "en": "IT Audit Intern"
+      },
+      "period": {
+        "ko": "2024.10 – 2025.04",
+        "en": "Oct 2024 – Apr 2025"
+      },
+      "summary": {
+        "ko": "권한 목록, 변경 요청·승인 기록, Java 로직과 GitHub 커밋을 검토했습니다. 운영 절차와 거래 데이터의 정합성 검증을 지원했습니다.",
+        "en": "Reviewed access lists, change requests and approvals, Java logic, and GitHub commits. Supported checks of operating procedures and transaction data consistency."
+      },
+      "cases": []
+    }
+  ],
+  "timeline": [
+    {
+      "id": "education",
+      "kind": "education",
+      "year": 2015,
+      "period": "2015.02 – 2018.02",
+      "title": {
+        "ko": "대일외국어고등학교",
+        "en": "Daeil Foreign Language High School"
+      },
+      "detail": {
+        "ko": "스페인어과 졸업",
+        "en": "Graduated from the Spanish Language Department"
+      },
+      "more": {
+        "ko": [
+          "영어 회화가 필수적으로 이루어지는 시간을 통해 말하기 중심의 영어 사용 경험 축적",
+          "영어 토론 수업과 모의 유엔 대회 참여를 통해 의견을 정리하고 전달하는 훈련 수행",
+          "문법, 독해, 어휘를 포괄하는 고급 영어 수업을 통해 전반적인 영어 역량 강화",
+          "스페인어과 수업과 영자신문 동아리 활동을 병행하며 제2외국어 학습과 시사 영어 감각 확장"
+        ],
+        "en": [
+          "Built speaking-focused English experience through required conversation-based class sessions",
+          "Trained in organizing and presenting ideas through English debate classes and Model United Nations activities",
+          "Strengthened overall English ability through advanced coursework covering grammar, reading, and vocabulary",
+          "Expanded both second-language learning and current-affairs English familiarity through Spanish studies and the English newspaper club"
+        ]
+      }
+    },
+    {
+      "id": "university",
+      "kind": "education",
+      "year": 2018,
+      "period": "2018.03 – 2025.02",
+      "title": {
+        "ko": "동국대학교",
+        "en": "Dongguk University"
+      },
+      "detail": {
+        "ko": "주전공: 경영정보학과 / 복수전공: 통계학과",
+        "en": "Major in Management Information Systems / Double Major in Statistics"
+      },
+      "more": {
+        "ko": [
+          "경영정보학과: 모바일시스템개발(B+), 비즈니스프로그래밍(A0), 클라우드컴퓨팅서비스(B+)",
+          "경영정보학과: 비즈니스프로세스관리(A+), 경영과학(B+), 데이터마케팅(A0), 빅데이터와비즈니스애널리틱스(A+)",
+          "통계학과: 통계수학및R실습(B+), 확률과정론(B+), 탐색적자료분석(A+)",
+          "통계학과: 회귀분석(A0), 다변량해석(B+), 데이터마이닝(B+)"
+        ],
+        "en": [
+          "Management Information Systems: Mobile System Development (B+), Business Programming (A0), Cloud Computing Service (B+)",
+          "Management Information Systems: Business Process Management (A+), Management Science (B+), Data Marketing (A0), Big Data and Business Analytics (A+)",
+          "Statistics: Statistical Mathematics and R Practice (B+), Stochastic Processes (B+), Exploratory Data Analysis (A+)",
+          "Statistics: Regression Analysis (A0), Multivariate Analysis (B+), Data Mining (B+)"
+        ]
+      }
+    },
+    {
+      "id": "other",
+      "kind": "service",
+      "year": 2020,
+      "period": "2020.09 – 2022.03",
+      "title": {
+        "ko": "대한민국 육군 카투사",
+        "en": "KATUSA"
+      },
+      "detail": {
+        "ko": "미8군 통역·행정 지원",
+        "en": "Eighth Army interpretation and administrative support"
+      },
+      "more": {
+        "ko": [
+          "미8군 통역 업무를 수행하며 한미 간 커뮤니케이션 지원",
+          "카투사 대상 한국군 행정 업무와 코로나 시기 행정 절차 관리",
+          "신규 카투사 보직 관련 논의와 조율 수행",
+          "임시 Senior KATUSA 역할을 맡아 책임 분담, 안내, 운영 리더십 경험 축적"
+        ],
+        "en": [
+          "Supported communication between Korean and U.S. personnel through interpretation work in the Eighth Army environment",
+          "Managed Korean military administrative procedures for KATUSA personnel, including processes during the COVID period",
+          "Participated in discussion and coordination around new KATUSA assignments",
+          "Served as an interim Senior KATUSA, building leadership through responsibility sharing, guidance, and operational support"
+        ]
+      }
+    },
+    {
+      "id": "certifications",
+      "kind": "certification",
+      "year": 2021,
+      "period": "2021.12.17",
+      "title": {
+        "ko": "SQLD",
+        "en": "SQLD"
+      },
+      "detail": {
+        "ko": "데이터 모델링과 SQL 기본 및 활용 능력을 검정하는 자격증입니다.",
+        "en": "A certification issued by the Korea Data Agency (KDATA) and accredited by the South Korean government, validating practical understanding of data modeling and core SQL usage."
+      },
+      "more": {
+        "ko": [],
+        "en": []
+      }
+    },
+    {
+      "id": "learning-history",
+      "kind": "learning",
+      "year": 2023,
+      "period": "2023.03 – 2024.10",
+      "title": {
+        "ko": "42서울",
+        "en": "école 42 (Seoul Campus)"
+      },
+      "detail": {
+        "ko": "프로젝트 기반 소프트웨어 개발 과정",
+        "en": "Project-based software engineering program"
+      },
+      "more": {
+        "ko": [
+          "C/C++ 기반 시스템 프로그래밍을 통해 개발 기초와 컴퓨터과학 기본기 강화",
+          "직접 구현하는 프로젝트들을 통해 추상적인 개념을 바닥부터 만들어보며 심도 있게 이해",
+          "동료평가(peer review)를 통해 평가자와 피평가자 양쪽 입장에서 이해 수준을 함께 점검",
+          "월 160시간의 학습을 이어가며 몰입감 있는 개발 경험 축적",
+          "다양한 팀 프로젝트와 스터디를 경험하며 갈등을 마주하고 해결하는 과정에서 문제 해결 능력 향상"
+        ],
+        "en": [
+          "Strengthened programming fundamentals and core computer science foundations through C/C++ systems programming",
+          "Built deeper understanding by implementing abstract concepts directly from the ground up",
+          "Used peer review to evaluate understanding from both reviewer and reviewee perspectives",
+          "Maintained an intensive learning rhythm of about 160 hours per month, developing a strong sense of immersion in programming",
+          "Improved problem-solving skills by navigating conflicts and collaboration through diverse team projects and study groups"
+        ]
+      }
+    },
+    {
+      "id": "big-data",
+      "kind": "certification",
+      "year": 2024,
+      "period": "2024.12.20",
+      "title": {
+        "ko": "빅데이터분석기사",
+        "en": "Big Data Analysis Engineer"
+      },
+      "detail": {
+        "ko": "빅데이터 이해, 탐색, 모델링, 결과 해석 등 데이터 분석 전반을 다루는 국가기술자격입니다.",
+        "en": "A South Korean national technical certification issued by the Korea Data Agency (KDATA) under the national qualification system, covering big-data understanding, analysis workflow, modeling, and interpretation."
+      },
+      "more": {
+        "ko": [],
+        "en": []
+      }
+    },
+    {
+      "id": "information-processing",
+      "kind": "certification",
+      "year": 2026,
+      "period": "2026.09.11",
+      "title": {
+        "ko": "정보처리기사",
+        "en": "Engineer Information Processing"
+      },
+      "detail": {
+        "ko": "소프트웨어 설계, 개발, 데이터베이스 구축 등 정보처리 전반을 다루는 국가기술자격입니다.",
+        "en": "A South Korean national technical certification issued by the Human Resources Development Service of Korea (HRD Korea) under the national qualification system, covering software design, development, database implementation, and information processing."
+      },
+      "more": {
+        "ko": [],
+        "en": []
+      }
+    },
+    {
+      "id": "achievements",
+      "kind": "award",
+      "year": 2026,
+      "period": "2026.10.18",
+      "title": {
+        "ko": "Daytona HackSprint Seoul 2026 · 참가자 투표 2위",
+        "en": "Daytona HackSprint Seoul 2026 · 2nd in participant voting"
+      },
+      "detail": {
+        "ko": "AI Builders 주최. 2인 팀으로 약 2시간 동안 AgentTrap을 개발했습니다.",
+        "en": "Organized by AI Builders. Built AgentTrap in about two hours with a two-person team."
+      },
+      "more": {
+        "ko": [],
+        "en": []
+      }
+    }
+  ]
+}

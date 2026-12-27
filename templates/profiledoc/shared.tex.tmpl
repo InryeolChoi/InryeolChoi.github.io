@@ -1,0 +1,107 @@
+[[[ define "start" -]]]
+\documentclass[10pt,a4paper]{article}
+\usepackage[top=16mm,bottom=16mm,left=18mm,right=18mm]{geometry}
+\usepackage{fontspec,xeCJK}
+\setmainfont{lmsans10}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-oblique,BoldItalicFont=*-boldoblique]
+\IfFontExistsTF{Noto Serif CJK KR}
+  {\setCJKmainfont{Noto Serif CJK KR}[BoldFont={* Bold}]}
+  {\setCJKmainfont{AppleMyungjo}[AutoFakeBold=2]}
+\usepackage{xcolor,enumitem,needspace}
+\definecolor{ink}{HTML}{152139}
+\definecolor{quiet}{HTML}{39475B}
+\definecolor{rule}{HTML}{CED8E6}
+\definecolor{blue}{HTML}{15458F}
+\usepackage[colorlinks=true,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={ [[[ tex (index .Profile.Name .Locale) ]]] — [[[ template "kind" . ]]] },pdfauthor={Inryeol Choi},pdflang={ [[[- .Locale -]]] }}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\linespread{1.08}
+\setlist[itemize]{leftmargin=1.2em,topsep=2pt,itemsep=1pt,parsep=0pt,partopsep=0pt}
+\emergencystretch=1.5em
+\raggedright
+\newcommand{\profileSection}[1]{%
+  \Needspace{6\baselineskip}\par\addvspace{10pt}%
+  {\large\bfseries #1\par}\vspace{3pt}{\color{rule}\hrule}\vspace{4pt}}
+\newcommand{\profileEntry}[1]{\par\addvspace{5pt}{\bfseries #1\par}}
+\newcommand{\profileMeta}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\profileSeparator}{\enspace\textbar\enspace}
+\begin{document}
+\color{ink}
+[[[- end ]]]
+
+[[[ define "header" ]]]
+{\fontsize{26}{29}\selectfont\bfseries [[[ tex (index .Profile.Name .Locale) ]]]\par}
+{\large\color{blue} [[[ tex .Profile.Direction ]]]\par}
+\profileMeta{ [[[ tex (index .Profile.Location .Locale) ]]] \profileSeparator
+  \href{mailto:[[[ tex .Profile.Email ]]]}{ [[[- tex .Profile.Email -]]] }
+  [[[- range .Profile.Links ]]]\profileSeparator \href{ [[[- tex .URL -]]] }{ [[[- tex .Label -]]] }[[[ end ]]]}
+\profileSection{ [[[- template "summaryTitle" . -]]] }
+[[[ tex (index .Profile.DocumentSummary .Locale) ]]]\par
+{\small
+[[[ range .Profile.Skills -]]]
+\textbf{ [[[- tex .Label -]]] }: [[[ tex .Value ]]]\par
+[[[ end -]]]
+}
+[[[ end ]]]
+
+[[[ define "career" ]]]
+\Needspace{11\baselineskip}
+\profileSection{ [[[- template "careerTitle" . -]]] }
+\textbf{ [[[- tex (index .Profile.Company .Locale) -]]] }\par
+[[[ range .Profile.Career -]]]
+\Needspace{4\baselineskip}
+\profileEntry{ [[[- tex (index .Title $.Locale) -]]] }
+\profileMeta{ [[[- tex (index .Period $.Locale) -]]] }
+[[[ tex (index .Summary $.Locale) ]]]\par
+[[[ if .Cases -]]]
+\begin{itemize}
+[[[ range .Cases ]]]\item \textbf{ [[[- tex (index .Title $.Locale) -]]] }. [[[ tex (index .Summary $.Locale) ]]]
+[[[ end -]]]
+\end{itemize}
+[[[ end -]]]
+[[[ end -]]]
+[[[ end ]]]
+
+[[[ define "projects" ]]]
+\profileSection{ [[[- template "projectsTitle" . -]]] }
+[[[ range .Projects -]]]
+\par\addvspace{6pt}\noindent\begin{minipage}{\linewidth}
+\profileEntry{ [[[- tex (index .Title $.Locale) -]]] }
+\profileMeta{ [[[- tex (index .Period $.Locale) ]]] \profileSeparator [[[ tex (join .Stack " / ") -]]] }
+[[[ tex (index .Summary $.Locale) ]]]\par
+\begin{itemize}
+[[[ range (index .Bullets $.Locale) ]]]\item [[[ tex . ]]]
+[[[ end -]]]
+\end{itemize}
+{\small
+[[[ range $i, $link := .Links -]]]
+[[[ if $i ]]]\profileSeparator [[[ end ]]]\href{ [[[- tex $link.URL -]]] }{ [[[- tex $link.Label -]]] }
+[[[ end -]]]\par}
+\end{minipage}\par
+[[[ end ]]]
+[[[ end ]]]
+
+[[[ define "timeline" ]]]
+\profileSection{ [[[- template "timelineTitle" . -]]] }
+[[[ range .Profile.Timeline -]]]
+[[[ if ne .ID "education" -]]]
+\Needspace{3\baselineskip}
+\profileEntry{ [[[ tex (index .Title $.Locale) ]]]}
+\profileMeta{ [[[- tex .Period -]]] }
+[[[ tex (index .Detail $.Locale) ]]]\par
+[[[ end -]]]
+[[[ end -]]]
+[[[ end ]]]
+
+[[[ define "cvTimeline" ]]]
+\profileSection{ [[[- template "timelineTitle" . -]]] }
+[[[ range .Profile.Timeline -]]]
+[[[ if ne .ID "education" -]]]
+\textbf{ [[[ tex (index .Title $.Locale) ]]] } \profileSeparator [[[ tex .Period ]]]
+[[[ if or (eq .Kind "education") (eq .Kind "learning") (eq .Kind "service") ]]]
+\profileMeta{ [[[ tex (index .Detail $.Locale) ]]] }
+[[[ end -]]]
+\par
+[[[ end -]]]
+[[[ end -]]]
+[[[ end ]]]
