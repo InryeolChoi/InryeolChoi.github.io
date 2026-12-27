@@ -21,21 +21,32 @@
       },
       "bullets": {
         "ko": [
-          "B+Tree와 Slotted Page를 통한 데이터 저장 구조 구현",
-          "WAL 및 Group Commit 기반 트랜잭션 처리·장애 복구 설계",
-          "페이지 참조 공유 최적화를 통한 커밋 처리량 2.46배 개선"
+          "B+Tree·WAL 저장 엔진과 스냅샷 격리 트랜잭션, 동시 커밋을 묶는 Group Commit 구현",
+          "DB가 커질수록 트리 복제가 느려지는 병목을 측정으로 찾아 커밋 처리량 2.46배 개선",
+          "프로세스 강제 종료 실험 20회에서 응답한 커밋이 모두 남는 것을 확인"
         ],
         "en": [
-          "Built storage around a B+ tree and slotted pages.",
-          "Designed transaction persistence and crash recovery with WAL and group commit.",
-          "Improved commit throughput 2.46× by sharing page references."
+          "Built a B+ tree and WAL engine with snapshot-isolated transactions and group commit.",
+          "Found that tree copying slowed as the database grew; raised commit throughput 2.46×.",
+          "Confirmed that all acknowledged commits survived 20 forced process kills."
         ]
       },
-      "links": [],
       "cv": true,
       "note": {
-        "ko": "벤치마크 조건: Apple M3 Mac, 4 GiB, 단일 스레드, 6회 측정의 중앙값. 135 → 332 커밋/초.",
-        "en": "Benchmark: Apple M3 Mac, 4 GiB database, 1 thread, median of 6 runs. 135 to 332 commits/s."
+        "ko": "Apple M3 Mac, 데이터 파일 4 GiB, 쓰기 스레드 1개, 6회 중앙값. 135 → 332 커밋/초.",
+        "en": "Apple M3 Mac, 4 GiB data file, one writer thread, median of six runs. 135 to 332 commits/s."
+      },
+      "detail": {
+        "ko": [
+          "redo 전용 WAL과 Group Commit으로 커밋 기록. 같은 키의 동시 쓰기는 먼저 커밋한 쪽만 성공하는 스냅샷 격리 적용",
+          "커밋 묶음마다 페이지 포인터 105만 개를 복사하던 트리를 256개 단위 조각으로 공유. 복제 시간 2.8ms → 0.02ms, 처리량 2.46배",
+          "kill -9 20회 후 응답한 커밋 모두 유지. 정전은 전원 차단이 아닌 모의 디스크로 검증"
+        ],
+        "en": [
+          "Combined a redo-only WAL with group commit; the first commit wins on write conflicts.",
+          "Replaced copying 1.05M page pointers per commit batch with shared 256-pointer chunks: 2.8 ms to 0.02 ms, 2.46× throughput.",
+          "Kept all acknowledged commits across 20 kill -9 runs; power loss was simulated."
+        ]
       }
     },
     {
@@ -63,18 +74,29 @@
       },
       "bullets": {
         "ko": [
-          "Spring 기반 여행 백엔드 및 PostgreSQL 데이터 모델 설계",
-          "여행 세션 관리와 게스트·회원별 여행지 접근 정책 구현",
-          "실제 백엔드 통합 검증 및 AWS Lightsail V2 배포"
+          "Spring 여행 백엔드와 PostgreSQL 데이터 모델 설계, 게스트·회원별 접근 정책 구현",
+          "멱등 키와 DB 제약으로 중복 추첨과 사용자별 동시 여행 방지",
+          "전환·롤백·DB 복구를 리허설한 뒤 AWS Lightsail에 V2 배포"
         ],
         "en": [
-          "Designed the Spring travel backend and PostgreSQL data model.",
-          "Implemented travel session management and destination access policies for guests and members.",
-          "Verified the service against its backend and deployed V2 to AWS Lightsail."
+          "Designed the Spring travel backend, PostgreSQL data model, and guest/member access policies.",
+          "Prevented duplicate draws and concurrent trips with idempotency keys and database constraints.",
+          "Rehearsed cutover, rollback, and database recovery before deploying V2 to AWS Lightsail."
         ]
       },
-      "links": [],
-      "cv": true
+      "cv": true,
+      "detail": {
+        "ko": [
+          "재전송된 추첨 요청에는 멱등 키로 처음 결과 반환. PostgreSQL 잠금과 부분 유니크 인덱스로 사용자당 여행을 1개로 제한",
+          "게스트·회원별 여행지 접근 정책과 여행 세션의 만료·복구 처리 구현",
+          "V1 전환·롤백·DB 복구를 82개 항목으로 리허설한 뒤 AWS Lightsail에 V2 배포"
+        ],
+        "en": [
+          "Returned the first result for retried draws with idempotency keys, and enforced one active trip per user in PostgreSQL.",
+          "Implemented guest/member access policies and trip expiry and recovery.",
+          "Rehearsed cutover, rollback, and recovery with 82 checks before deploying V2."
+        ]
+      }
     },
     {
       "id": "blog",
@@ -97,18 +119,29 @@
       },
       "bullets": {
         "ko": [
-          "노션 노트 약 1,400편 이전 및 카테고리·내부 링크 변환 검증",
-          "공개 페이지와 관리자 미리보기 간 Markdown 렌더러 공유",
-          "앱 배포와 운영 DB 교체 분리 및 백업 복구 검증 자동화"
+          "노션 노트 1,400여 편을 이전하고, 분류·본문 예외를 코드로 관리해 다시 이관해도 같은 결과 유지",
+          "공개 페이지와 관리자 미리보기에 같은 Markdown 렌더러 적용",
+          "운영 DB 교체 전 유실 검사와 매일 백업 복원 확인을 자동화"
         ],
         "en": [
-          "Migrated about 1,400 Notion notes and tested category and internal-link conversion.",
-          "Shared the Markdown renderer between public pages and admin previews.",
-          "Separated application releases from production database replacement and automated backup recovery checks."
+          "Migrated about 1,400 Notion notes, keeping exceptions in code so imports are repeatable.",
+          "Used one Markdown renderer for public pages and admin previews.",
+          "Automated data-loss checks before database uploads and daily backup restore tests."
         ]
       },
-      "links": [],
-      "cv": true
+      "cv": true,
+      "detail": {
+        "ko": [
+          "노션 노트 1,400여 편 이전. 분류·삭제·본문 예외를 코드로 관리해 다시 이관해도 같은 결과 유지",
+          "공개 페이지와 관리자 미리보기가 같은 Markdown 렌더러 사용",
+          "DB 교체 전 서버에만 있는 글·수정·이미지를 검사하고, 매일 서버 밖에서 백업을 복원해 확인"
+        ],
+        "en": [
+          "Migrated about 1,400 Notion notes, keeping exceptions in code for repeatable imports.",
+          "Shared one Markdown renderer between public pages and admin previews.",
+          "Blocked uploads that would lose server-only content, and tested backup restores daily."
+        ]
+      }
     },
     {
       "id": "agenttrap",
@@ -142,7 +175,6 @@
           "Placed second in participant voting at Daytona HackSprint Seoul 2026."
         ]
       },
-      "links": [],
       "cv": true
     },
     {
@@ -178,7 +210,6 @@
           "Investigated multiplayer network latency and adjusted the Railway deployment region."
         ]
       },
-      "links": [],
       "cv": false
     },
     {
@@ -194,25 +225,23 @@
       "stack": [
         "Java",
         "Spring Boot",
-        "MySQL",
-        "Redis",
-        "JWT"
+        "JPA",
+        "MySQL"
       ],
       "summary": {
-        "ko": "감정 일기와 AI 편지·월간 리포트를 잇는 백엔드.",
-        "en": "A backend for an emotion diary, AI letters, and monthly reports."
+        "ko": "감정 일기를 쓰면 AI 편지를 보내 주는 팀 서비스의 백엔드.",
+        "en": "The backend of a team-built emotion diary that replies with AI letters."
       },
       "bullets": {
         "ko": [
-          "Google·Apple 로그인과 JWT 재발급 연결 및 Redis 갱신 토큰 관리",
-          "일기 데이터의 외부 AI 서비스 연동 및 생성 편지·월간 리포트의 MySQL 저장"
+          "편지를 받은 뒤에도 일기를 새로 쓰거나 고치면 AI 편지를 다시 요청할 수 있도록 재전송 기능 구현",
+          "일기별 전송 가능 상태를 추가해 \"보내기\" 활성화 조건 수정"
         ],
         "en": [
-          "Connected Google and Apple sign-in to JWT refresh and stored refresh tokens in Redis.",
-          "Integrated an external AI service and stored generated letters and monthly reports in MySQL."
+          "Implemented resending so users can request a new AI letter after adding or editing a diary entry.",
+          "Added a per-entry send status and updated when the send button becomes available."
         ]
       },
-      "links": [],
       "cv": false
     },
     {
@@ -246,7 +275,6 @@
           "Documented realloc and multithreaded stress tests on macOS and Linux."
         ]
       },
-      "links": [],
       "cv": false
     },
     {
@@ -278,7 +306,6 @@
           "Implemented client disconnection and empty-channel cleanup."
         ]
       },
-      "links": [],
       "cv": false
     },
     {
@@ -310,7 +337,6 @@
           "Implemented child-process waiting, signal handling, and heredoc handling."
         ]
       },
-      "links": [],
       "cv": false
     },
     {
@@ -343,7 +369,6 @@
           "Implemented email-based second-factor authentication and a profile API for signed-in users."
         ]
       },
-      "links": [],
       "cv": false
     }
   ],
@@ -410,8 +435,8 @@
             "FTP"
           ],
           "summary": {
-            "ko": "Linux에서 FTP 배포 기록을 추출하고 SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
-            "en": "Extracted FTP deployment records on Linux and reconciled server history with SVN commits and deployment tickets."
+            "ko": "번호 체계가 서로 다른 SVN 커밋과 배포 티켓의 대응 규칙을 찾아, Linux에서 추출한 FTP 배포 기록을 해당 변경까지 추적했습니다.",
+            "en": "Worked out how differently numbered SVN commits and deployment tickets corresponded, then traced FTP deployment records extracted on Linux back to each change."
           },
           "portfolioOnly": false
         },

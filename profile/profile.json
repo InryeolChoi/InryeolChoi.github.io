@@ -31,8 +31,8 @@
     ]
   },
   "documentSummary": {
-    "ko": "백엔드 서비스, 데이터베이스 엔진 및 AI 에이전트 평가 도구를 개발하며 소프트웨어의 구현과 내부 동작을 탐구하고 있습니다. 기업 시스템의 데이터 흐름과 운영 환경을 분석한 경험을 바탕으로 기술적 완성도와 실제 사용 가치를 함께 고려합니다. 기획부터 개발, 운영 및 개선까지 제품의 전반적인 과정에 책임지는 개발자가 되고자 합니다.",
-    "en": "I build backend services, database engines, and tools for evaluating AI agents, with a strong interest in how software works internally. My experience analyzing enterprise systems has shaped how I consider both engineering quality and real-world value. I aim to take responsibility for the full product lifecycle, from planning and development to operation and improvement."
+    "ko": "백엔드 서비스와 데이터베이스 엔진, AI 에이전트 평가 도구를 개발하며 소프트웨어의 구현과 내부 동작을 탐구하고 있습니다. 기업 시스템의 데이터 흐름과 운영 환경을 분석한 경험을 바탕으로 소프트웨어의 안정성과 실제 사용 가치를 함께 고려합니다. 제품의 기획과 개발뿐 아니라 출시 이후의 운영과 개선까지 책임지는 개발자를 지향합니다.",
+    "en": "I build backend services, a database engine, and tools for evaluating AI agents, with a strong interest in how software works internally. Analyzing enterprise data flows and operations taught me to weigh reliability alongside real-world value. I aim to take responsibility for products beyond development, through operation and improvement after launch."
   },
   "links": [
     {
@@ -58,11 +58,11 @@
       "value": "C, C++, Rust, R"
     },
     {
-      "label": "Infra",
+      "label": "Infra & Data",
       "value": "GCP, AWS, PostgreSQL"
     },
     {
-      "label": "UI/UX",
+      "label": "Frontend",
       "value": "Next.js, SwiftUI"
     }
   ],
@@ -102,14 +102,14 @@
       },
       "bullets": {
         "ko": [
-          "B+Tree와 Slotted Page를 통한 데이터 저장 구조 구현",
-          "WAL 및 Group Commit 기반 트랜잭션 처리·장애 복구 설계",
-          "페이지 참조 공유 최적화를 통한 커밋 처리량 2.46배 개선 (135 → 332 커밋/초, M3 Mac, 4 GiB, 단일 스레드, 6회 중앙값)"
+          "B+Tree·WAL 저장 엔진과 스냅샷 격리 트랜잭션, 동시 커밋을 묶는 Group Commit 구현",
+          "DB가 커질수록 트리 복제가 느려지는 병목을 측정으로 찾아 커밋 처리량 2.46배 개선 (135 → 332 커밋/초, M3 Mac, 데이터 파일 4 GiB, 쓰기 스레드 1개, 6회 중앙값)",
+          "프로세스 강제 종료 실험 20회에서 응답한 커밋이 모두 남는 것을 확인"
         ],
         "en": [
-          "Built storage around a B+ tree and slotted pages.",
-          "Designed transaction persistence and crash recovery with WAL and group commit.",
-          "Improved commit throughput 2.46× by sharing page references (135 to 332 commits/s, M3 Mac, 4 GiB database, one thread, median of six runs)."
+          "Built a B+ tree and WAL engine with snapshot-isolated transactions and group commit.",
+          "Found that tree copying slowed as the database grew; raised commit throughput 2.46× (135 to 332 commits/s, M3 Mac, 4 GiB data file, one writer thread, median of six runs).",
+          "Confirmed that all acknowledged commits survived 20 forced process kills."
         ]
       },
       "links": [
@@ -149,14 +149,14 @@
       },
       "bullets": {
         "ko": [
-          "Spring 기반 여행 백엔드 및 PostgreSQL 데이터 모델 설계",
-          "여행 세션 관리와 게스트·회원별 여행지 접근 정책 구현",
-          "실제 백엔드 통합 검증 및 AWS Lightsail V2 배포"
+          "Spring 여행 백엔드와 PostgreSQL 데이터 모델 설계, 게스트·회원별 접근 정책 구현",
+          "멱등 키와 DB 제약으로 중복 추첨과 사용자별 동시 여행 방지",
+          "전환·롤백·DB 복구를 리허설한 뒤 AWS Lightsail에 V2 배포"
         ],
         "en": [
-          "Designed the Spring travel backend and PostgreSQL data model.",
-          "Implemented travel session management and destination access policies for guests and members.",
-          "Verified the service against its backend and deployed V2 to AWS Lightsail."
+          "Designed the Spring travel backend, PostgreSQL data model, and guest/member access policies.",
+          "Prevented duplicate draws and concurrent trips with idempotency keys and database constraints.",
+          "Rehearsed cutover, rollback, and database recovery before deploying V2 to AWS Lightsail."
         ]
       },
       "links": [
@@ -192,14 +192,14 @@
       },
       "bullets": {
         "ko": [
-          "노션 노트 약 1,400편 이전 및 카테고리·내부 링크 변환 검증",
-          "공개 페이지와 관리자 미리보기 간 Markdown 렌더러 공유",
-          "앱 배포와 운영 DB 교체 분리 및 백업 복구 검증 자동화"
+          "노션 노트 1,400여 편을 이전하고, 분류·본문 예외를 코드로 관리해 다시 이관해도 같은 결과 유지",
+          "공개 페이지와 관리자 미리보기에 같은 Markdown 렌더러 적용",
+          "운영 DB 교체 전 유실 검사와 매일 백업 복원 확인을 자동화"
         ],
         "en": [
-          "Migrated about 1,400 Notion notes and tested category and internal-link conversion.",
-          "Shared the Markdown renderer between public pages and admin previews.",
-          "Separated application releases from production database replacement and automated backup recovery checks."
+          "Migrated about 1,400 Notion notes, keeping exceptions in code so imports are repeatable.",
+          "Used one Markdown renderer for public pages and admin previews.",
+          "Automated data-loss checks before database uploads and daily backup restore tests."
         ]
       },
       "links": [
@@ -295,6 +295,10 @@
         {
           "label": "Live",
           "url": "https://vibearcade-production.up.railway.app/"
+        },
+        {
+          "label": "Demo video",
+          "url": "https://github.com/InryeolChoi/vibeArcade/blob/main/Idea/SnowPangPlay.mp4"
         }
       ],
       "cv": true
@@ -312,28 +316,31 @@
       "stack": [
         "Java",
         "Spring Boot",
-        "MySQL",
-        "Redis",
-        "JWT"
+        "JPA",
+        "MySQL"
       ],
       "summary": {
-        "ko": "감정 일기와 AI 편지·월간 리포트를 잇는 백엔드.",
-        "en": "A backend for an emotion diary, AI letters, and monthly reports."
+        "ko": "감정 일기를 쓰면 AI 편지를 보내 주는 팀 서비스의 백엔드.",
+        "en": "The backend of a team-built emotion diary that replies with AI letters."
       },
       "bullets": {
         "ko": [
-          "Google·Apple 로그인과 JWT 재발급 연결 및 Redis 갱신 토큰 관리",
-          "일기 데이터의 외부 AI 서비스 연동 및 생성 편지·월간 리포트의 MySQL 저장"
+          "편지를 받은 뒤에도 일기를 새로 쓰거나 고치면 AI 편지를 다시 요청할 수 있도록 재전송 기능 구현",
+          "일기별 전송 가능 상태를 추가해 \"보내기\" 활성화 조건 수정"
         ],
         "en": [
-          "Connected Google and Apple sign-in to JWT refresh and stored refresh tokens in Redis.",
-          "Integrated an external AI service and stored generated letters and monthly reports in MySQL."
+          "Implemented resending so users can request a new AI letter after adding or editing a diary entry.",
+          "Added a per-entry send status and updated when the send button becomes available."
         ]
       },
       "links": [
         {
           "label": "GitHub",
           "url": "https://github.com/InryeolChoi/simsim-server"
+        },
+        {
+          "label": "Pull request",
+          "url": "https://github.com/DearMyPeace/simsim-server/pull/76"
         }
       ],
       "cv": true
@@ -551,8 +558,8 @@
             "FTP"
           ],
           "summary": {
-            "ko": "Linux에서 FTP 배포 기록을 추출하고 SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
-            "en": "Extracted FTP deployment records on Linux and reconciled server history with SVN commits and deployment tickets."
+            "ko": "번호 체계가 서로 다른 SVN 커밋과 배포 티켓의 대응 규칙을 찾아, Linux에서 추출한 FTP 배포 기록을 해당 변경까지 추적했습니다.",
+            "en": "Worked out how differently numbered SVN commits and deployment tickets corresponded, then traced FTP deployment records extracted on Linux back to each change."
           }
         },
         {

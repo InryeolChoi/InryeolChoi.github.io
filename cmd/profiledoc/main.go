@@ -37,6 +37,7 @@ type project struct {
 	Stack   []string
 	Summary localized
 	Bullets localizedList
+	Detail  localizedList
 	Note    localized
 	Links   []link
 	CV      bool

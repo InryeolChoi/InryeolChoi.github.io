@@ -67,7 +67,7 @@ html { scroll-padding-block-start: 5.5rem; }
 .skills dl { padding: .75rem 1.15rem; display: grid; gap: .4rem; }
 .skills dl + .command { border-top: 1px solid var(--console-line); }
 .interests { padding: .75rem 1.15rem; }
-.skill-row { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 1ch; }
+.skill-row { display: grid; grid-template-columns: 13ch minmax(0, 1fr); gap: 1ch; }
 .skill-row dt { color: var(--console-accent); }
 .skill-row dd { overflow-wrap: anywhere; }
 .skill-row dd::before { content: ": "; color: var(--console-accent); }
