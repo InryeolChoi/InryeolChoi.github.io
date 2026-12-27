@@ -1,6 +1,6 @@
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #fffdf7;
   --panel: #f5f8fc;
   --ink: #152139;
   --muted: #465772;
@@ -35,11 +35,11 @@ button, select { color: inherit; font: inherit; }
 button { cursor: pointer; }
 h1, h2, h3, h4, h5, p, dl, dd { margin: 0; }
 ul, ol { margin: 0; }
-[id] { scroll-margin-block-start: 1.25rem; }
+html { scroll-padding-block-start: 5.5rem; }
 .shell { width: min(100% - 3rem, 69rem); margin-inline: auto; }
 .skip-link { position: absolute; left: 1rem; top: -8rem; background: var(--bg); padding: .5rem 1rem; z-index: 2; }
 .skip-link:focus { top: .5rem; }
-.site-header { border-bottom: 1px solid var(--line); }
+.site-header { position: sticky; top: 0; z-index: 1; background: var(--bg); border-bottom: 1px solid var(--line); }
 .toolbar { display: flex; align-items: center; gap: 1.25rem; min-height: 4.25rem; }
 .brand { font: 600 1.2rem var(--mono); text-decoration: none; letter-spacing: -.06em; }
 .brand span { color: var(--accent); padding-inline-start: .22em; }
@@ -67,6 +67,8 @@ ul, ol { margin: 0; }
 .command { padding: .9rem 1.15rem; border-bottom: 1px solid var(--console-line); color: var(--console-accent); }
 .command span { padding-right: .25em; }
 .skills dl { padding: 1rem 1.15rem; display: grid; gap: .55rem; }
+.skills dl + .command { border-top: 1px solid var(--console-line); }
+.interests { padding: 1rem 1.15rem; }
 .skill-row { display: grid; grid-template-columns: 12ch minmax(0, 1fr); gap: 1ch; }
 .skill-row dt { color: var(--console-accent); }
 .skill-row dd { overflow-wrap: anywhere; }
@@ -117,6 +119,7 @@ details ul { padding-left: 1.15rem; margin-top: .35rem; }
 .footer-inner { padding-block: 1.75rem 2.25rem; }
 
 @media (max-width: 57rem) {
+  html { scroll-padding-block-start: 7rem; }
   .main-nav { order: 3; flex-basis: 100%; padding-bottom: .6rem; margin-inline: 0; }
   .toolbar { flex-wrap: wrap; column-gap: .8rem; row-gap: .15rem; padding-top: .6rem; }
   .toolbar-controls { margin-left: auto; }
@@ -134,7 +137,7 @@ details ul { padding-left: 1.15rem; margin-top: .35rem; }
   .main-nav { column-gap: .75rem; }
   .hero h1 { font-size: 2.6rem; }
   .skills { font-size: .76rem; }
-  .skills dl, .command { padding-inline: .7rem; }
+  .skills dl, .command, .interests { padding-inline: .7rem; }
 }
 
 html[lang="ko"] { word-break: keep-all; overflow-wrap: anywhere; }

@@ -16,21 +16,23 @@
   },
   "webIntro": {
     "ko": [
-      "궁금한 것이 생기면 깊이 파고드는 것을 좋아합니다.",
-      "데이터 분석과 AI에서 시작한 관심은 데이터를 다루는 엔지니어링으로, 다시 백엔드와 시스템 프로그래밍으로 이어졌습니다. 최근에는 AI 에이전트가 복잡한 작업을 정확하게 수행할 수 있도록 실행 환경과 검증 구조를 설계하는 데 관심을 두고 있습니다.",
-      "AI 덕분에 무언가를 만드는 일은 쉬워졌지만, 무엇이 올바른 구현인지 판단하고 그 결과에 책임지는 일은 여전히 중요하다고 생각합니다. 그래서 새로운 기술을 배우고, 직접 실험하며, 사용자에게 보이지 않는 부분까지 이해하려고 합니다.",
-      "사람들이 막연하게 상상했던 아이디어를 실제 제품으로 구현하고 싶습니다. 사람들이 꾸준히 사용하는 제품, 기술적으로도 오래 발전할 수 있는 제품을 만들기 위해 고민합니다."
+      "궁금한 것이 생기면 납득할 때까지 파고드는 것을 좋아합니다.",
+      "데이터 분석과 AI에서 시작한 관심은 데이터 엔지니어링, 백엔드, 시스템 프로그래밍으로 이어졌습니다. 하나의 기술을 배우면서 생긴 궁금증이 다음 공부의 계기가 되었습니다.",
+      "기술적으로 뛰어난 해결책이 항상 좋은 해결책은 아니라고 생각합니다. 실제 업무 환경, 비용, 사용자의 요구와 협업까지 고려해야 기술이 가치를 만들어낼 수 있습니다. 때로는 새로운 기술을 도입하지 않는 것이 더 좋은 판단일 수도 있습니다.",
+      "AI 시대에도 기술적 판단과 결과에 대한 책임은 중요합니다. 더 빠르고 정확하게 판단하기 위해 공부하고, 사용자가 보지 않는 부분까지 책임지기 위해 실험하고 검증합니다. 최근에는 복잡한 작업을 정확하게 수행하는 AI 에이전트와 하네스 설계에 관심을 두고 있습니다.",
+      "아직 구체화되지 않은 아이디어를 실제 제품으로 만드는 것을 좋아합니다. 기획과 개발에서 그치지 않고 운영과 유지보수, 개선 과정까지 경험하며 사람들이 꾸준히 사용하는 제품을 만들고 싶습니다."
     ],
     "en": [
-      "I'm curious by nature and tend to go deep into things that interest me.",
-      "My interests have evolved from data analytics and AI to data engineering, backend development, and systems programming. Lately, I've been exploring how to make AI agents more reliable, especially when they need to handle complex tasks.",
-      "AI makes building software easier, but knowing what to build, making sound technical decisions, and taking responsibility for the result still matter. That's why I keep learning and experimenting, even with the parts of software that users never see.",
-      "I want to turn ideas that are difficult to realize into products people genuinely enjoy using, built on technical foundations that allow them to evolve."
+      "When something sparks my curiosity, I keep digging until I understand how it works.",
+      "My interests grew from data analytics and AI into data engineering, backend development, and systems programming. Each step grew out of questions raised by the previous one.",
+      "The most technically sophisticated solution is not always the right one. Business processes, costs, user needs, and collaboration all shape the value of software. Sometimes, good engineering means choosing not to introduce another technology.",
+      "AI makes software easier to build, but technical judgment and responsibility still matter. I keep learning to make better decisions and experimenting to take responsibility for the parts users never see. Recently, I've been exploring AI agents and execution harnesses for reliable handling of complex tasks.",
+      "I enjoy turning unexplored ideas into working products. I want to experience the entire product lifecycle, from planning and development to operation, maintenance, and continuous improvement, and build products people keep coming back to."
     ]
   },
   "documentSummary": {
-    "ko": "백엔드, 시스템 프로그래밍 및 AI 에이전트에 관심을 두고 있습니다. 기술의 내부 동작을 이해하고 실험을 통해 기술적 판단의 근거를 확보하는 것을 중요하게 생각합니다. 사용자가 지속적으로 이용할 수 있는 제품과 이를 뒷받침하는 안정적인 시스템을 만들고자 합니다.",
-    "en": "My interests lie in backend engineering, systems programming, and AI agents. I value understanding how systems work and using experimentation to inform technical decisions. I aim to build reliable software that people find useful and continue to use."
+    "ko": "백엔드 서비스, 데이터베이스 엔진 및 AI 에이전트 평가 도구를 개발하며 소프트웨어의 구현과 내부 동작을 탐구하고 있습니다. 기업 시스템의 데이터 흐름과 운영 환경을 분석한 경험을 바탕으로 기술적 완성도와 실제 사용 가치를 함께 고려합니다. 기획부터 개발, 운영 및 개선까지 제품의 전반적인 과정에 책임지는 개발자가 되고자 합니다.",
+    "en": "I build backend services, database engines, and tools for evaluating AI agents, with a strong interest in how software works internally. My experience analyzing enterprise systems has shaped how I consider both engineering quality and real-world value. I aim to take responsibility for the full product lifecycle, from planning and development to operation and improvement."
   },
   "links": [
     {
@@ -60,10 +62,14 @@
       "value": "GCP, AWS, PostgreSQL"
     },
     {
-      "label": "Frontend",
+      "label": "UI/UX",
       "value": "Next.js, SwiftUI"
     }
   ],
+  "interests": {
+    "ko": "AI 에이전트·하네스 설계, 데이터베이스 내부 구조",
+    "en": "AI agents and harness design, database internals"
+  },
   "documents": {
     "ko": {
       "cv": "inryeol-choi-cv.pdf",
@@ -91,19 +97,19 @@
         "WAL"
       ],
       "summary": {
-        "ko": "동시 쓰기와 장애 복구를 구현한 키값 데이터베이스.",
-        "en": "A key-value database with concurrent writes and crash recovery."
+        "ko": "동시 쓰기와 장애 복구를 지원하며 기본 SQL 계층을 제공하는 Rust B+Tree 기반 키값 DBMS.",
+        "en": "Rust B+ tree key-value DBMS with concurrent writes, crash recovery, and basic SQL."
       },
       "bullets": {
         "ko": [
-          "B+Tree와 Slotted Page로 데이터 저장 구조를 구현했습니다.",
-          "WAL과 그룹 커밋으로 트랜잭션 기록과 장애 복구를 구현했습니다.",
-          "페이지 참조를 공유해 M3 Mac의 4 GiB DB 단일 스레드 처리량을 초당 135건에서 332건(2.46배)으로 높였습니다(6회 중앙값)."
+          "B+Tree와 Slotted Page를 통한 데이터 저장 구조 구현",
+          "WAL 및 Group Commit 기반 트랜잭션 처리·장애 복구 설계",
+          "페이지 참조 공유 최적화를 통한 커밋 처리량 2.46배 개선 (135 → 332 커밋/초, M3 Mac, 4 GiB, 단일 스레드, 6회 중앙값)"
         ],
         "en": [
-          "Implemented storage with a B+ tree and slotted pages.",
-          "Implemented transaction logging and recovery with WAL and group commit.",
-          "Shared page references to raise single-thread throughput 2.46× (135 to 332 commits/s, 4 GiB database, M3 Mac, median of six runs)."
+          "Built storage around a B+ tree and slotted pages.",
+          "Designed transaction persistence and crash recovery with WAL and group commit.",
+          "Improved commit throughput 2.46× by sharing page references (135 to 332 commits/s, M3 Mac, 4 GiB database, one thread, median of six runs)."
         ]
       },
       "links": [
@@ -143,14 +149,14 @@
       },
       "bullets": {
         "ko": [
-          "공항에서 주사위를 던져 항공권을 받고, Three.js 여행지에 입장하는 흐름을 연결했습니다.",
-          "Spring과 PostgreSQL로 여행지 목록, 여행 세션 및 회원 접근 정책을 관리했습니다.",
-          "실제 백엔드에서 여행 흐름을 통합 검증하고 V2를 AWS Lightsail에 출시했습니다."
+          "Spring 기반 여행 백엔드 및 PostgreSQL 데이터 모델 설계",
+          "여행 세션 관리와 게스트·회원별 여행지 접근 정책 구현",
+          "실제 백엔드 통합 검증 및 AWS Lightsail V2 배포"
         ],
         "en": [
-          "Connected airport dice rolls and ticket issuance to Three.js destinations.",
-          "Used Spring and PostgreSQL to manage the destination catalog, travel sessions, and member access policies.",
-          "Verified the travel flow against the real backend and released V2 on AWS Lightsail."
+          "Designed the Spring travel backend and PostgreSQL data model.",
+          "Implemented travel session management and destination access policies for guests and members.",
+          "Verified the service against its backend and deployed V2 to AWS Lightsail."
         ]
       },
       "links": [
@@ -186,14 +192,14 @@
       },
       "bullets": {
         "ko": [
-          "노션 노트 1,400여 편을 옮기고 카테고리와 내부 링크 변환 규칙을 테스트했습니다.",
-          "공개 화면과 관리자 미리보기에 같은 Markdown 렌더러를 사용했습니다.",
-          "앱 배포와 운영 DB 교체를 분리하고 백업 복구 검증을 자동화했습니다."
+          "노션 노트 약 1,400편 이전 및 카테고리·내부 링크 변환 검증",
+          "공개 페이지와 관리자 미리보기 간 Markdown 렌더러 공유",
+          "앱 배포와 운영 DB 교체 분리 및 백업 복구 검증 자동화"
         ],
         "en": [
-          "Migrated about 1,400 Notion notes and tested category and internal-link conversion rules.",
+          "Migrated about 1,400 Notion notes and tested category and internal-link conversion.",
           "Shared the Markdown renderer between public pages and admin previews.",
-          "Separated application deployment from database replacement and automated backup recovery checks."
+          "Separated application releases from production database replacement and automated backup recovery checks."
         ]
       },
       "links": [
@@ -230,13 +236,13 @@
       },
       "bullets": {
         "ko": [
-          "2인 팀에서 안전성과 업무 완료를 별도로 판정하는 기준을 설계했습니다.",
-          "격리된 데모에서 차단된 동작과 실제 결과를 구분해 평가했습니다.",
-          "Daytona HackSprint Seoul 2026 참가자 투표에서 2위를 했습니다."
+          "2인 팀에서 안전성과 업무 완료를 분리하는 평가 기준 공동 설계",
+          "격리 환경에서 차단된 동작과 실제 수행 결과를 구분해 검증",
+          "Daytona HackSprint Seoul 2026 참가자 투표 2위"
         ],
         "en": [
           "Co-designed separate safety and task-completion criteria on a two-person team.",
-          "Evaluated blocked actions and completed actions separately in a sandboxed demo.",
+          "Verified blocked actions and completed actions separately in a sandbox.",
           "Placed second in participant voting at Daytona HackSprint Seoul 2026."
         ]
       },
@@ -271,14 +277,14 @@
       },
       "bullets": {
         "ko": [
-          "Node.js 서버가 적 이동·폭발·점수를 판정하고 Socket.IO로 경기 상태를 전송합니다.",
-          "최대 6인 입장 흐름을 구성하고 4인 협동 플레이를 시연했습니다.",
-          "Railway에서 실시간 게임 서비스의 배포 리전을 변경했습니다."
+          "Node.js 서버의 경기 판정 및 Socket.IO 상태 동기화 구현",
+          "최대 6인 입장 구현 및 4인 협동 시연",
+          "멀티플레이 네트워크 지연 원인 분석 및 Railway 배포 리전 조정"
         ],
         "en": [
-          "Used a Node.js server to resolve enemy movement, explosions, and scoring, then broadcast match state over Socket.IO.",
-          "Implemented support for up to six players and recorded a four-player co-op demo.",
-          "Changed the Railway deployment region for the real-time game service."
+          "Centralized match simulation on a Node.js server and synchronized state over Socket.IO.",
+          "Supported up to six players and demonstrated a four-player co-op match.",
+          "Investigated multiplayer network latency and adjusted the Railway deployment region."
         ]
       },
       "links": [
@@ -316,14 +322,12 @@
       },
       "bullets": {
         "ko": [
-          "Google·Apple 로그인과 JWT 재발급을 연결하고 갱신 토큰을 Redis에 저장했습니다.",
-          "일기 CRUD, 날짜별 조회, 월별 작성 건수 API를 구성했습니다.",
-          "일기 데이터를 외부 AI 서비스에 전달하고 편지와 월간 리포트를 MySQL에 저장했습니다."
+          "Google·Apple 로그인과 JWT 재발급 연결 및 Redis 갱신 토큰 관리",
+          "일기 데이터의 외부 AI 서비스 연동 및 생성 편지·월간 리포트의 MySQL 저장"
         ],
         "en": [
           "Connected Google and Apple sign-in to JWT refresh and stored refresh tokens in Redis.",
-          "Built diary CRUD, date-based queries, and monthly entry-count APIs.",
-          "Sent diary data to an AI service and persisted letters and monthly reports in MySQL."
+          "Integrated an external AI service and stored generated letters and monthly reports in MySQL."
         ]
       },
       "links": [
@@ -341,8 +345,8 @@
         "en": "ft_malloc"
       },
       "period": {
-        "ko": "2026.05 – 2026.08 (저장소 작업)",
-        "en": "May–Aug 2026 (repository work)"
+        "ko": "2026.05 – 2026.08",
+        "en": "May–Aug 2026"
       },
       "stack": [
         "C",
@@ -355,14 +359,14 @@
       },
       "bullets": {
         "ko": [
-          "mmap으로 메모리를 확보하고 크기별 영역에서 블록을 분할·병합했습니다.",
-          "뮤텍스로 할당 상태를 보호하고 munmap 실패 시 메타데이터를 유지했습니다.",
-          "macOS와 Linux에서 동작을 확인하고 realloc 및 멀티스레드 스트레스 결과를 기록했습니다."
+          "mmap 기반 크기별 메모리 영역 구성 및 블록 분할·병합 구현",
+          "뮤텍스 기반 할당 상태 보호 및 munmap 실패 시 메타데이터 보존",
+          "macOS·Linux의 realloc 및 멀티스레드 스트레스 검증 기록"
         ],
         "en": [
-          "Mapped memory with mmap and split or coalesced blocks in size-based zones.",
-          "Protected allocator state with mutexes and preserved metadata if munmap failed.",
-          "Documented macOS and Linux validation, including realloc and multithreaded stress tests."
+          "Mapped size-based zones with mmap and implemented block splitting and coalescing.",
+          "Protected allocator state with mutexes and preserved metadata on munmap failure.",
+          "Documented realloc and multithreaded stress tests on macOS and Linux."
         ]
       },
       "links": [
@@ -389,19 +393,17 @@
         "kqueue"
       ],
       "summary": {
-        "ko": "여러 클라이언트와 채널 상태를 관리하는 IRC 서버.",
-        "en": "An IRC server that manages multiple clients and channel state."
+        "ko": "여러 클라이언트와 채널 상태를 관리하는 42서울 팀 IRC 서버.",
+        "en": "A 42 Seoul team IRC server that manages multiple clients and channel state."
       },
       "bullets": {
         "ko": [
-          "C++ 소켓에 kqueue 기반 이벤트 루프를 연결했습니다.",
-          "접속 상태와 채널 명령을 분리해 입장, 메시지, 채널 모드를 처리했습니다.",
-          "irssi에서 접속과 채널 동작을 재현할 수 있도록 사용 예시를 남겼습니다."
+          "순차 처리 지연을 분석하고 kqueue·논블로킹 소켓 기반 서버 처리 구현",
+          "접속 종료와 빈 채널 정리 로직 구현"
         ],
         "en": [
-          "Built a kqueue-based event loop around C++ sockets.",
-          "Separated connection state from channel commands for joins, messages, and modes.",
-          "Documented irssi examples for reproducing connection and channel behavior."
+          "Investigated sequential-processing delays and implemented event-driven server handling with kqueue and nonblocking sockets.",
+          "Implemented client disconnection and empty-channel cleanup."
         ]
       },
       "links": [
@@ -428,19 +430,17 @@
         "Readline"
       ],
       "summary": {
-        "ko": "명령을 파싱하고 프로세스와 파일 디스크립터를 연결하는 셸.",
-        "en": "A shell that parses commands and connects processes and file descriptors."
+        "ko": "입력 파싱과 프로세스 실행을 연결하는 42서울 팀 셸.",
+        "en": "A 42 Seoul team shell that connects command parsing to process execution."
       },
       "bullets": {
         "ko": [
-          "토크나이저와 파싱 트리로 인용부호, 환경변수, 리다이렉션을 처리했습니다.",
-          "파이프와 자식 프로세스를 연결해 명령 간 표준 입출력을 전달했습니다.",
-          "빌트인 명령과 heredoc을 구현하고 지원 범위를 문서화했습니다."
+          "다중 파이프와 파일 디스크립터 연결을 담당해 명령 간 입출력 전달 구현",
+          "자식 프로세스 대기와 시그널·heredoc 처리 구현"
         ],
         "en": [
-          "Handled quotes, environment variables, and redirection with a tokenizer and parse tree.",
-          "Connected child processes with pipes to pass standard input and output between commands.",
-          "Implemented built-ins and heredocs and documented their supported behavior."
+          "Implemented multi-command pipelines and connected file descriptors between processes.",
+          "Implemented child-process waiting, signal handling, and heredoc handling."
         ]
       },
       "links": [
@@ -468,19 +468,17 @@
         "Docker Compose"
       ],
       "summary": {
-        "ko": "42서울 웹 프로젝트의 로그인·데이터 저장·실행 환경.",
-        "en": "Authentication, persistence, and runtime setup for a 42 Seoul web project."
+        "ko": "Django REST·PostgreSQL로 구현한 42서울 팀 실시간 웹 서비스.",
+        "en": "A real-time web service built by a 42 Seoul team with Django REST and PostgreSQL."
       },
       "bullets": {
         "ko": [
-          "42 OAuth를 Django REST API의 JWT 발급·갱신 흐름에 연결했습니다.",
-          "이메일 확인 단계를 2차 인증 흐름에 포함했습니다.",
-          "PostgreSQL과 앱을 Docker Compose로 실행하도록 구성했습니다."
+          "백엔드 인증을 담당해 42 OAuth와 JWT 발급·갱신 연결",
+          "이메일 2차 인증 및 사용자 정보 조회 API 구현"
         ],
         "en": [
-          "Connected 42 OAuth to JWT issuance and refresh in a Django REST API.",
-          "Added email verification as a second authentication step.",
-          "Configured the application and PostgreSQL to run under Docker Compose."
+          "Owned backend authentication and integrated 42 OAuth with JWT issuance and refresh.",
+          "Implemented email-based second-factor authentication and a profile API for signed-in users."
         ]
       },
       "links": [
@@ -519,8 +517,8 @@
             "SQL"
           ],
           "summary": {
-            "ko": "SQL로 입·퇴사 및 권한 부여·회수 데이터를 추출하고, Python으로 대량의 인사·권한 기록을 비교해 불일치를 식별했습니다.",
-            "en": "Extracted hire, departure, and access grant and revocation records with SQL. Compared large HR and access datasets in Python to identify discrepancies."
+            "ko": "Python·SQL로 입·퇴사와 권한 부여·회수 기록을 추출·대조해 인사 정보와 접근권한 간 불일치를 식별했습니다.",
+            "en": "Used Python and SQL to reconcile hire, departure, and access records and identify discrepancies."
           }
         },
         {
@@ -537,8 +535,8 @@
             "API"
           ],
           "summary": {
-            "ko": "한국과 대만 백엔드의 주문·대금 처리 로직을 비교하고, Kafka·RabbitMQ 및 API를 경유하는 시스템 간 데이터 흐름을 추적했습니다.",
-            "en": "Compared order and settlement logic across Korean and Taiwanese backends and traced data flow across systems through Kafka, RabbitMQ, and APIs."
+            "ko": "한국·대만 백엔드의 Java·Kotlin 주문·대금 처리 로직을 비교하고 Kafka·RabbitMQ·API의 데이터 흐름을 추적했습니다.",
+            "en": "Compared Java and Kotlin order and payment logic in Korean and Taiwanese backends and traced flows through Kafka, RabbitMQ, and APIs."
           }
         },
         {
@@ -553,8 +551,8 @@
             "FTP"
           ],
           "summary": {
-            "ko": "Linux 명령으로 서버의 배포 기록을 추출하고, SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
-            "en": "Extracted deployment records with Linux commands, mapped SVN commits to deployment tickets, and reconciled them against server deployment history."
+            "ko": "Linux에서 FTP 배포 기록을 추출하고 SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
+            "en": "Extracted FTP deployment records on Linux and reconciled server history with SVN commits and deployment tickets."
           }
         },
         {
@@ -567,8 +565,8 @@
             "Alteryx"
           ],
           "summary": {
-            "ko": "Alteryx 워크플로우의 처리 로직과 실행 파라미터를 분석하고, 프로그램 변경 내역과 최종 수정 일자를 추출·검증했습니다.",
-            "en": "Analyzed Alteryx workflow logic and runtime parameters, then extracted and verified change records and last-modified dates."
+            "ko": "Alteryx 처리 로직과 실행 파라미터를 분석하고 프로그램 변경 이력과 최종 수정일을 검증했습니다.",
+            "en": "Analyzed Alteryx workflow logic and runtime parameters, then verified change history and last-modified dates."
           }
         },
         {
@@ -579,8 +577,8 @@
           },
           "stack": [],
           "summary": {
-            "ko": "회계팀의 통제 요구사항과 IT팀의 운영 절차를 분석하고, 운영 증적이 요구사항을 충족하는지 검토할 프롬프트와 판정 기준을 설계했습니다.",
-            "en": "Analyzed accounting controls and IT operating procedures, then designed prompts and evaluation criteria to assess whether operating evidence met the requirements."
+            "ko": "회계팀의 통제 요구사항과 IT팀의 운영 절차를 대조해 증적의 부합 여부를 판단하는 프롬프트와 기준을 설계했습니다.",
+            "en": "Compared accounting control requirements with IT procedures and designed prompts and criteria to assess the supporting evidence."
           }
         },
         {
@@ -594,8 +592,8 @@
             "Database"
           ],
           "summary": {
-            "ko": "Linux 환경에서 DML·DDL 변경 로그가 생성되고 저장되는 흐름을 추적하고, 데이터베이스 변경이 어떻게 기록되는지 분석했습니다.",
-            "en": "Traced how DML and DDL change logs were generated and stored in a Linux environment and analyzed how database changes were recorded."
+            "ko": "Linux 환경에서 DML·DDL 변경 로그의 생성 방식과 저장 경로를 추적해 변경 기록 흐름을 확인했습니다.",
+            "en": "Traced how DML and DDL change logs were generated and stored on Linux to verify how database changes were recorded."
           }
         },
         {
@@ -606,8 +604,8 @@
           },
           "stack": [],
           "summary": {
-            "ko": "서버리스 환경의 로그 수집 및 오류 처리 구조를 살펴보고, 장애가 발생했을 때 기록으로 원인을 추적할 수 있는지 검토했습니다.",
-            "en": "Reviewed log collection and error handling in a serverless environment to assess whether records could support tracing the cause of a failure."
+            "ko": "서버리스 환경의 로그 수집과 오류 처리 구조를 검토해 장애 원인 추적에 필요한 기록을 확인했습니다.",
+            "en": "Reviewed serverless logging and error handling to assess what evidence was available for tracing failures."
           },
           "portfolioOnly": true
         }
@@ -620,14 +618,55 @@
         "en": "IT Audit Intern"
       },
       "period": {
-        "ko": "2024.10 – 2025.04",
-        "en": "Oct 2024 – Apr 2025"
+        "ko": "2024.10 – 2025.03",
+        "en": "Oct 2024 – Mar 2025"
       },
       "summary": {
-        "ko": "권한 목록, 변경 요청·승인 기록, Java 로직과 GitHub 커밋을 검토했습니다. 운영 절차와 거래 데이터의 정합성 검증을 지원했습니다.",
-        "en": "Reviewed access lists, change requests and approvals, Java logic, and GitHub commits. Supported checks of operating procedures and transaction data consistency."
+        "ko": "기업 시스템의 운영 절차와 통제 증적을 대조하는 IT 감사 업무를 지원했습니다.",
+        "en": "Supported IT audits by comparing enterprise operating procedures with the available control evidence."
       },
-      "cases": []
+      "cases": [
+        {
+          "id": "intern-sap",
+          "title": {
+            "ko": "SAP 기반 기업 시스템",
+            "en": "SAP-based enterprise systems"
+          },
+          "stack": [
+            "SAP"
+          ],
+          "summary": {
+            "ko": "IT 통제와 관련된 시스템 데이터 및 운영 증적 검토를 지원했습니다.",
+            "en": "Supported the review of system data and operating evidence for IT controls."
+          }
+        },
+        {
+          "id": "intern-commerce",
+          "title": {
+            "ko": "글로벌 이커머스",
+            "en": "Global e-commerce"
+          },
+          "stack": [
+            "GitHub"
+          ],
+          "summary": {
+            "ko": "자동화 통제의 프로그램 로직을 검토하고 GitHub 소스코드 변경 이력을 추적했습니다.",
+            "en": "Reviewed program logic for automated controls and traced source-code changes in GitHub."
+          }
+        },
+        {
+          "id": "intern-retail",
+          "title": {
+            "ko": "유통 기업",
+            "en": "Retail"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "IT 운영 절차와 통제 증적을 검토하고 확인 내용을 문서화했습니다.",
+            "en": "Reviewed IT operating procedures and control evidence and documented the findings."
+          }
+        }
+      ]
     }
   ],
   "timeline": [

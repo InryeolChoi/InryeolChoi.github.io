@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "Inter";
+  src: url("Inter-400.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("Inter-600.ttf") format("truetype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Inter";
+  src: url("Inter-700.ttf") format("truetype");
+  font-weight: 700;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("NotoSansKR-400.ttf") format("truetype");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("NotoSansKR-600.ttf") format("truetype");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Noto Sans KR";
+  src: url("NotoSansKR-700.ttf") format("truetype");
+  font-weight: 700;
+}
+@page {
+  size: A4;
+  margin: 19mm;
+}
+:root {
+  color: #192227;
+  background: white;
+  color-scheme: light;
+  font: 400 10.5pt/1.45 "Inter", "Noto Sans KR", sans-serif;
+  font-synthesis: none;
+  font-variant-ligatures: none;
+  font-feature-settings: "calt" 0, "liga" 0, "clig" 0;
+  word-break: keep-all;
+  --secondary: #4a575d;
+  --rule: #909b9f;
+  --accent: #24475a;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body, h1, h2, h3, h4, p, dl, dd, ul { margin: 0; }
+h1, h2, h3, h4 { line-height: 1.22; }
+h1 { font-size: 33pt; font-weight: 700; }
+h2 { font-size: 13pt; font-weight: 700; margin-bottom: 5pt; }
+h3 { font-size: 12pt; font-weight: 700; }
+h4 { font-size: 10.5pt; font-weight: 600; }
+strong { font-weight: 600; }
+ul { padding-left: 12pt; }
+li + li { margin-top: 3pt; }
+li::marker { color: var(--secondary); }
+section { margin-top: 18pt; }
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12pt;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 11pt;
+}
+.direction { margin-top: 5pt; font-size: 11pt; font-weight: 600; color: var(--accent); }
+.identity-detail { flex-shrink: 0; text-align: right; }
+.document-type { margin-bottom: 5pt; font-size: 10.5pt; font-weight: 600; }
+.contact { font-size: 9pt; color: var(--secondary); }
+.separator { color: var(--secondary); }
+.skills { margin-top: 7pt; }
+.skills div { display: flex; align-items: baseline; gap: 6pt; }
+.skills dt { flex: 0 0 77pt; font-weight: 600; }
+.date, .stack, .project-note { color: var(--secondary); font-size: 9pt; line-height: 1.4; }
+.company { margin-bottom: 5pt; }
+.role + .role { margin-top: 11pt; }
+.role-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; margin-bottom: 4pt; }
+.audit-cases { margin-top: 5pt; }
+.project-section h2 { margin-bottom: 8pt; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12pt 7mm; }
+.project { min-width: 0; border-top: .65pt solid var(--rule); padding-top: 7pt; break-inside: avoid; }
+.project .date { margin-top: 3pt; }
+.project .description { margin-top: 5pt; }
+.project .stack { margin-top: 3pt; }
+.project ul { margin-top: 5pt; }
+.project-note { margin-top: 5pt; }
+
+
+.cv .masthead { display: block; }
+.cv .document-type { display: none; }
+.cv .identity-detail { text-align: left; margin-top: 4pt; }
+.selected-project ul { margin-top: 5pt; }
+
+.selected-project .stack { margin-top: 4pt; }
+
+.continuation { break-before: page; }
+.continuation > section:first-child { margin-top: 0; }
+.selected-project article { break-inside: avoid; }
+.selected-project article + article { margin-top: 12pt; }
+.credentials li { break-inside: avoid; }

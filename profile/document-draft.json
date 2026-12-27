@@ -1,0 +1,633 @@
+{
+  "projects": [
+    {
+      "id": "oakdb",
+      "title": {
+        "ko": "OakDB",
+        "en": "OakDB"
+      },
+      "period": {
+        "ko": "2026.10 – 현재",
+        "en": "Oct 2026 – Present"
+      },
+      "stack": [
+        "Rust",
+        "B+Tree",
+        "WAL"
+      ],
+      "summary": {
+        "ko": "동시 쓰기와 장애 복구를 지원하며 기본 SQL 계층을 제공하는 Rust B+Tree 기반 키값 DBMS.",
+        "en": "Rust B+ tree key-value DBMS with concurrent writes, crash recovery, and basic SQL."
+      },
+      "bullets": {
+        "ko": [
+          "B+Tree와 Slotted Page를 통한 데이터 저장 구조 구현",
+          "WAL 및 Group Commit 기반 트랜잭션 처리·장애 복구 설계",
+          "페이지 참조 공유 최적화를 통한 커밋 처리량 2.46배 개선"
+        ],
+        "en": [
+          "Built storage around a B+ tree and slotted pages.",
+          "Designed transaction persistence and crash recovery with WAL and group commit.",
+          "Improved commit throughput 2.46× by sharing page references."
+        ]
+      },
+      "links": [],
+      "cv": true,
+      "note": {
+        "ko": "벤치마크 조건: Apple M3 Mac, 4 GiB, 단일 스레드, 6회 측정의 중앙값. 135 → 332 커밋/초.",
+        "en": "Benchmark: Apple M3 Mac, 4 GiB database, 1 thread, median of 6 runs. 135 to 332 commits/s."
+      }
+    },
+    {
+      "id": "breakdoze",
+      "title": {
+        "ko": "Breakdoze (히든라운지)",
+        "en": "Breakdoze"
+      },
+      "period": {
+        "ko": "2026.09 – 2026.12 (V2 출시)",
+        "en": "Sep–Dec 2026 (V2 release)"
+      },
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "PostgreSQL",
+        "Next.js",
+        "TypeScript",
+        "Three.js",
+        "AWS Lightsail"
+      ],
+      "summary": {
+        "ko": "공항에서 출발해 여행지를 둘러보는 3D 가상 여행 서비스.",
+        "en": "A 3D virtual travel service that starts at an airport and leads to explorable destinations."
+      },
+      "bullets": {
+        "ko": [
+          "Spring 기반 여행 백엔드 및 PostgreSQL 데이터 모델 설계",
+          "여행 세션 관리와 게스트·회원별 여행지 접근 정책 구현",
+          "실제 백엔드 통합 검증 및 AWS Lightsail V2 배포"
+        ],
+        "en": [
+          "Designed the Spring travel backend and PostgreSQL data model.",
+          "Implemented travel session management and destination access policies for guests and members.",
+          "Verified the service against its backend and deployed V2 to AWS Lightsail."
+        ]
+      },
+      "links": [],
+      "cv": true
+    },
+    {
+      "id": "blog",
+      "title": {
+        "ko": "열렬히.뛰기",
+        "en": "열렬히.뛰기 (Inquieto)"
+      },
+      "period": {
+        "ko": "2026.08 – 2026.09 · 운영 중",
+        "en": "Aug–Sep 2026 · In operation"
+      },
+      "stack": [
+        "Go",
+        "SQLite",
+        "Markdown"
+      ],
+      "summary": {
+        "ko": "학습 기록을 읽고 편집할 수 있는 기술 블로그.",
+        "en": "A technical blog with a public site and an editor for study notes."
+      },
+      "bullets": {
+        "ko": [
+          "노션 노트 약 1,400편 이전 및 카테고리·내부 링크 변환 검증",
+          "공개 페이지와 관리자 미리보기 간 Markdown 렌더러 공유",
+          "앱 배포와 운영 DB 교체 분리 및 백업 복구 검증 자동화"
+        ],
+        "en": [
+          "Migrated about 1,400 Notion notes and tested category and internal-link conversion.",
+          "Shared the Markdown renderer between public pages and admin previews.",
+          "Separated application releases from production database replacement and automated backup recovery checks."
+        ]
+      },
+      "links": [],
+      "cv": true
+    },
+    {
+      "id": "agenttrap",
+      "title": {
+        "ko": "AgentTrap",
+        "en": "AgentTrap"
+      },
+      "period": {
+        "ko": "2026.10",
+        "en": "Oct 2026"
+      },
+      "stack": [
+        "Python",
+        "Streamlit",
+        "Daytona",
+        "Nosana"
+      ],
+      "summary": {
+        "ko": "에이전트가 안전하게 요약 업무를 끝내는지 평가하는 해커톤 데모.",
+        "en": "A hackathon demo that evaluates whether an agent completes a summarization task safely."
+      },
+      "bullets": {
+        "ko": [
+          "2인 팀에서 안전성과 업무 완료를 분리하는 평가 기준 공동 설계",
+          "격리 환경에서 차단된 동작과 실제 수행 결과를 구분해 검증",
+          "Daytona HackSprint Seoul 2026 참가자 투표 2위"
+        ],
+        "en": [
+          "Co-designed separate safety and task-completion criteria on a two-person team.",
+          "Verified blocked actions and completed actions separately in a sandbox.",
+          "Placed second in participant voting at Daytona HackSprint Seoul 2026."
+        ]
+      },
+      "links": [],
+      "cv": true
+    },
+    {
+      "id": "snow-pang",
+      "title": {
+        "ko": "Snow Pang: Last Tower",
+        "en": "Snow Pang: Last Tower"
+      },
+      "period": {
+        "ko": "2026.12",
+        "en": "Dec 2026"
+      },
+      "stack": [
+        "TypeScript",
+        "Node.js",
+        "Socket.IO",
+        "Canvas",
+        "Railway"
+      ],
+      "summary": {
+        "ko": "여러 플레이어가 한 전장에서 첨탑을 지키는 실시간 협동 디펜스.",
+        "en": "A real-time co-op defense game in which players defend a tower on a shared battlefield."
+      },
+      "bullets": {
+        "ko": [
+          "Node.js 서버의 경기 판정 및 Socket.IO 상태 동기화 구현",
+          "최대 6인 입장 구현 및 4인 협동 시연",
+          "멀티플레이 네트워크 지연 원인 분석 및 Railway 배포 리전 조정"
+        ],
+        "en": [
+          "Centralized match simulation on a Node.js server and synchronized state over Socket.IO.",
+          "Supported up to six players and demonstrated a four-player co-op match.",
+          "Investigated multiplayer network latency and adjusted the Railway deployment region."
+        ]
+      },
+      "links": [],
+      "cv": false
+    },
+    {
+      "id": "simsimjogak",
+      "title": {
+        "ko": "심심조각",
+        "en": "Simsimjogak"
+      },
+      "period": {
+        "ko": "2024.10 – 2025.01",
+        "en": "Oct 2024 – Jan 2025"
+      },
+      "stack": [
+        "Java",
+        "Spring Boot",
+        "MySQL",
+        "Redis",
+        "JWT"
+      ],
+      "summary": {
+        "ko": "감정 일기와 AI 편지·월간 리포트를 잇는 백엔드.",
+        "en": "A backend for an emotion diary, AI letters, and monthly reports."
+      },
+      "bullets": {
+        "ko": [
+          "Google·Apple 로그인과 JWT 재발급 연결 및 Redis 갱신 토큰 관리",
+          "일기 데이터의 외부 AI 서비스 연동 및 생성 편지·월간 리포트의 MySQL 저장"
+        ],
+        "en": [
+          "Connected Google and Apple sign-in to JWT refresh and stored refresh tokens in Redis.",
+          "Integrated an external AI service and stored generated letters and monthly reports in MySQL."
+        ]
+      },
+      "links": [],
+      "cv": false
+    },
+    {
+      "id": "ft_malloc",
+      "title": {
+        "ko": "ft_malloc",
+        "en": "ft_malloc"
+      },
+      "period": {
+        "ko": "2026.05 – 2026.08",
+        "en": "May–Aug 2026"
+      },
+      "stack": [
+        "C",
+        "mmap",
+        "POSIX threads"
+      ],
+      "summary": {
+        "ko": "블록 재사용과 멀티스레드 접근을 지원하는 동적 메모리 할당자.",
+        "en": "A dynamic allocator with block reuse and thread-safe access."
+      },
+      "bullets": {
+        "ko": [
+          "mmap 기반 크기별 메모리 영역 구성 및 블록 분할·병합 구현",
+          "뮤텍스 기반 할당 상태 보호 및 munmap 실패 시 메타데이터 보존",
+          "macOS·Linux의 realloc 및 멀티스레드 스트레스 검증 기록"
+        ],
+        "en": [
+          "Mapped size-based zones with mmap and implemented block splitting and coalescing.",
+          "Protected allocator state with mutexes and preserved metadata on munmap failure.",
+          "Documented realloc and multithreaded stress tests on macOS and Linux."
+        ]
+      },
+      "links": [],
+      "cv": false
+    },
+    {
+      "id": "ft_irc",
+      "title": {
+        "ko": "ft_irc",
+        "en": "ft_irc"
+      },
+      "period": {
+        "ko": "2024.02 – 2024.04",
+        "en": "Feb–Apr 2024"
+      },
+      "stack": [
+        "C++",
+        "Sockets",
+        "kqueue"
+      ],
+      "summary": {
+        "ko": "여러 클라이언트와 채널 상태를 관리하는 42서울 팀 IRC 서버.",
+        "en": "A 42 Seoul team IRC server that manages multiple clients and channel state."
+      },
+      "bullets": {
+        "ko": [
+          "순차 처리 지연을 분석하고 kqueue·논블로킹 소켓 기반 서버 처리 구현",
+          "접속 종료와 빈 채널 정리 로직 구현"
+        ],
+        "en": [
+          "Investigated sequential-processing delays and implemented event-driven server handling with kqueue and nonblocking sockets.",
+          "Implemented client disconnection and empty-channel cleanup."
+        ]
+      },
+      "links": [],
+      "cv": false
+    },
+    {
+      "id": "minishell",
+      "title": {
+        "ko": "minishell",
+        "en": "minishell"
+      },
+      "period": {
+        "ko": "2023.09 – 2024.04",
+        "en": "Sep 2023 – Apr 2024"
+      },
+      "stack": [
+        "C",
+        "POSIX",
+        "Readline"
+      ],
+      "summary": {
+        "ko": "입력 파싱과 프로세스 실행을 연결하는 42서울 팀 셸.",
+        "en": "A 42 Seoul team shell that connects command parsing to process execution."
+      },
+      "bullets": {
+        "ko": [
+          "다중 파이프와 파일 디스크립터 연결을 담당해 명령 간 입출력 전달 구현",
+          "자식 프로세스 대기와 시그널·heredoc 처리 구현"
+        ],
+        "en": [
+          "Implemented multi-command pipelines and connected file descriptors between processes.",
+          "Implemented child-process waiting, signal handling, and heredoc handling."
+        ]
+      },
+      "links": [],
+      "cv": false
+    },
+    {
+      "id": "transcendence",
+      "title": {
+        "ko": "transcendence",
+        "en": "transcendence"
+      },
+      "period": {
+        "ko": "2024.07 – 2024.08",
+        "en": "Jul–Aug 2024"
+      },
+      "stack": [
+        "Python",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Docker Compose"
+      ],
+      "summary": {
+        "ko": "Django REST·PostgreSQL로 구현한 42서울 팀 실시간 웹 서비스.",
+        "en": "A real-time web service built by a 42 Seoul team with Django REST and PostgreSQL."
+      },
+      "bullets": {
+        "ko": [
+          "백엔드 인증을 담당해 42 OAuth와 JWT 발급·갱신 연결",
+          "이메일 2차 인증 및 사용자 정보 조회 API 구현"
+        ],
+        "en": [
+          "Owned backend authentication and integrated 42 OAuth with JWT issuance and refresh.",
+          "Implemented email-based second-factor authentication and a profile API for signed-in users."
+        ]
+      },
+      "links": [],
+      "cv": false
+    }
+  ],
+  "career": [
+    {
+      "id": "associate",
+      "title": {
+        "ko": "IT 감사 · Associate",
+        "en": "IT Audit Associate"
+      },
+      "period": {
+        "ko": "2025.04 – 현재",
+        "en": "Apr 2025 – Present"
+      },
+      "summary": {
+        "ko": "프로그램 로직, 데이터 흐름, 운영 증적을 검토해 시스템 동작을 확인합니다.",
+        "en": "Review application logic, data flows, and operating evidence to verify system behavior."
+      },
+      "cases": [
+        {
+          "id": "access",
+          "title": {
+            "ko": "건설사 · 계정과 권한 대조",
+            "en": "Construction · Access reconciliation"
+          },
+          "stack": [
+            "Python",
+            "SQL"
+          ],
+          "summary": {
+            "ko": "Python·SQL로 입·퇴사와 권한 부여·회수 기록을 추출·대조해 인사 정보와 접근권한 간 불일치를 식별했습니다.",
+            "en": "Used Python and SQL to reconcile hire, departure, and access records and identify discrepancies."
+          },
+          "portfolioOnly": false
+        },
+        {
+          "id": "orders",
+          "title": {
+            "ko": "글로벌 이커머스 · 주문과 대금 처리",
+            "en": "Global e-commerce · Orders and settlements"
+          },
+          "stack": [
+            "Java",
+            "Kotlin",
+            "Kafka",
+            "RabbitMQ",
+            "API"
+          ],
+          "summary": {
+            "ko": "한국·대만 백엔드의 Java·Kotlin 주문·대금 처리 로직을 비교하고 Kafka·RabbitMQ·API의 데이터 흐름을 추적했습니다.",
+            "en": "Compared Java and Kotlin order and payment logic in Korean and Taiwanese backends and traced flows through Kafka, RabbitMQ, and APIs."
+          },
+          "portfolioOnly": false
+        },
+        {
+          "id": "releases",
+          "title": {
+            "ko": "기업 시스템 · 배포 이력 대조",
+            "en": "Enterprise systems · Deployment reconciliation"
+          },
+          "stack": [
+            "Linux",
+            "SVN",
+            "FTP"
+          ],
+          "summary": {
+            "ko": "Linux에서 FTP 배포 기록을 추출하고 SVN 커밋과 배포 티켓의 대응 규칙을 분석해 실제 배포 이력과 대조했습니다.",
+            "en": "Extracted FTP deployment records on Linux and reconciled server history with SVN commits and deployment tickets."
+          },
+          "portfolioOnly": false
+        },
+        {
+          "id": "workflow",
+          "title": {
+            "ko": "이커머스 · 데이터 처리 워크플로우",
+            "en": "E-commerce · Data-processing workflows"
+          },
+          "stack": [
+            "Alteryx"
+          ],
+          "summary": {
+            "ko": "Alteryx 처리 로직과 실행 파라미터를 분석하고 프로그램 변경 이력과 최종 수정일을 검증했습니다.",
+            "en": "Analyzed Alteryx workflow logic and runtime parameters, then verified change history and last-modified dates."
+          },
+          "portfolioOnly": true
+        },
+        {
+          "id": "audit-ai",
+          "title": {
+            "ko": "AI 기반 IT 감사 대응 용역",
+            "en": "AI-assisted IT audit engagement"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "회계팀의 통제 요구사항과 IT팀의 운영 절차를 대조해 증적의 부합 여부를 판단하는 프롬프트와 기준을 설계했습니다.",
+            "en": "Compared accounting control requirements with IT procedures and designed prompts and criteria to assess the supporting evidence."
+          },
+          "portfolioOnly": false
+        },
+        {
+          "id": "database-logs",
+          "title": {
+            "ko": "패션 기업 · 데이터베이스 변경 로그",
+            "en": "Fashion · Database change logs"
+          },
+          "stack": [
+            "Linux",
+            "Database"
+          ],
+          "summary": {
+            "ko": "Linux 환경에서 DML·DDL 변경 로그의 생성 방식과 저장 경로를 추적해 변경 기록 흐름을 확인했습니다.",
+            "en": "Traced how DML and DDL change logs were generated and stored on Linux to verify how database changes were recorded."
+          },
+          "portfolioOnly": true
+        },
+        {
+          "id": "serverless-logs",
+          "title": {
+            "ko": "서버리스 환경 · 오류 추적 검토",
+            "en": "Serverless environment · Error traceability"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "서버리스 환경의 로그 수집과 오류 처리 구조를 검토해 장애 원인 추적에 필요한 기록을 확인했습니다.",
+            "en": "Reviewed serverless logging and error handling to assess what evidence was available for tracing failures."
+          },
+          "portfolioOnly": true
+        }
+      ]
+    },
+    {
+      "id": "intern",
+      "title": {
+        "ko": "IT 감사 · 인턴",
+        "en": "IT Audit Intern"
+      },
+      "period": {
+        "ko": "2024.10 – 2025.03",
+        "en": "Oct 2024 – Mar 2025"
+      },
+      "summary": {
+        "ko": "기업 시스템의 운영 절차와 통제 증적을 대조하는 IT 감사 업무를 지원했습니다.",
+        "en": "Supported IT audits by comparing enterprise operating procedures with the available control evidence."
+      },
+      "cases": [
+        {
+          "id": "intern-sap",
+          "title": {
+            "ko": "SAP 기반 기업 시스템",
+            "en": "SAP-based enterprise systems"
+          },
+          "stack": [
+            "SAP"
+          ],
+          "summary": {
+            "ko": "IT 통제와 관련된 시스템 데이터 및 운영 증적 검토를 지원했습니다.",
+            "en": "Supported the review of system data and operating evidence for IT controls."
+          }
+        },
+        {
+          "id": "intern-commerce",
+          "title": {
+            "ko": "글로벌 이커머스",
+            "en": "Global e-commerce"
+          },
+          "stack": [
+            "GitHub"
+          ],
+          "summary": {
+            "ko": "자동화 통제의 프로그램 로직을 검토하고 GitHub 소스코드 변경 이력을 추적했습니다.",
+            "en": "Reviewed program logic for automated controls and traced source-code changes in GitHub."
+          }
+        },
+        {
+          "id": "intern-retail",
+          "title": {
+            "ko": "유통 기업",
+            "en": "Retail"
+          },
+          "stack": [],
+          "summary": {
+            "ko": "IT 운영 절차와 통제 증적을 검토하고 확인 내용을 문서화했습니다.",
+            "en": "Reviewed IT operating procedures and control evidence and documented the findings."
+          }
+        }
+      ]
+    }
+  ],
+  "credentials": [
+    {
+      "id": "university",
+      "title": {
+        "ko": "동국대학교",
+        "en": "Dongguk University"
+      },
+      "period": "2018.03 – 2025.02",
+      "detail": {
+        "ko": "주전공: 경영정보학과 / 복수전공: 통계학과",
+        "en": "Major in Management Information Systems / Double Major in Statistics"
+      }
+    },
+    {
+      "id": "learning-history",
+      "title": {
+        "ko": "42서울",
+        "en": "école 42 (Seoul Campus)"
+      },
+      "period": "2023.03 – 2024.10",
+      "detail": {
+        "ko": "프로젝트 기반 소프트웨어 개발 과정",
+        "en": "Project-based software engineering program"
+      }
+    },
+    {
+      "id": "other",
+      "title": {
+        "ko": "대한민국 육군 카투사",
+        "en": "KATUSA"
+      },
+      "period": "2020.09 – 2022.03",
+      "detail": {
+        "ko": "미8군 통역·행정 지원",
+        "en": "Eighth Army interpretation and administrative support"
+      }
+    },
+    {
+      "id": "information-processing",
+      "title": {
+        "ko": "정보처리기사",
+        "en": "Engineer Information Processing"
+      },
+      "period": "2026.09.11",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "big-data",
+      "title": {
+        "ko": "빅데이터분석기사",
+        "en": "Big Data Analysis Engineer"
+      },
+      "period": "2024.12.20",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "certifications",
+      "title": {
+        "ko": "SQLD",
+        "en": "SQLD"
+      },
+      "period": "2021.12.17",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "opic-ai",
+      "title": {
+        "ko": "OPIc AI",
+        "en": "OPIc AI"
+      },
+      "period": "2024",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    },
+    {
+      "id": "achievements",
+      "title": {
+        "ko": "Daytona HackSprint Seoul 2026 · 참가자 투표 2위",
+        "en": "Daytona HackSprint Seoul 2026 · 2nd in participant voting"
+      },
+      "period": "2026.10.18",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    }
+  ]
+}
