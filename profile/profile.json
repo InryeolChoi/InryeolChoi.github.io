@@ -821,6 +821,24 @@
       }
     },
     {
+      "id": "opic",
+      "kind": "certification",
+      "year": 2026,
+      "period": "2026.08.30",
+      "title": {
+        "ko": "OPIc IH",
+        "en": "OPIc IH"
+      },
+      "detail": {
+        "ko": "영어 말하기 시험",
+        "en": "English speaking proficiency test"
+      },
+      "more": {
+        "ko": [],
+        "en": []
+      }
+    },
+    {
       "id": "information-processing",
       "kind": "certification",
       "year": 2026,

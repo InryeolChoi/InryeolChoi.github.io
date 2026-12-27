@@ -17,7 +17,10 @@ function readTheme(): Theme {
 }
 
 const sectionIDs = ["about", "projects", "career", "timeline", "contact"] as const;
-const years = [...new Set(profile.timeline.map(({ year }) => year))];
+const isCredential = ({ kind }: { kind: string }) => kind === "certification" || kind === "award";
+const milestones = profile.timeline.filter(event => !isCredential(event));
+const credentials = profile.timeline.filter(isCredential).reverse();
+const years = [...new Set(milestones.map(({ year }) => year))];
 
 function ExternalLink({ label, url }: { label: string; url: string }) {
   return <a className="text-link" href={url}>{label}<FiArrowUpRight aria-hidden="true" /></a>;
@@ -113,20 +116,18 @@ function App() {
               <a className="action" href={profile.links[1].url}><FiBookOpen aria-hidden="true" />Blog</a>
             </div>
           </div>
-          <div className="hero-details">
-            <div className="summary">
-              {profile.webIntro[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
-            </div>
-            <div id="skills" className="skills" aria-label={t.skills}>
-              <p className="command"><span aria-hidden="true">$ </span>cat skills</p>
-              <dl>
-                {profile.skills.map(skill => <div className="skill-row" key={skill.label}>
-                  <dt>{skill.label}</dt><dd>{skill.value}</dd>
-                </div>)}
-              </dl>
-              <p className="command"><span aria-hidden="true">$ </span>cat interests</p>
-              <p className="interests">{profile.interests[locale]}</p>
-            </div>
+          <div className="summary">
+            {profile.webIntro[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+          </div>
+          <div id="skills" className="skills" aria-label={t.skills}>
+            <p className="command"><span aria-hidden="true">$ </span>cat skills</p>
+            <dl>
+              {profile.skills.map(skill => <div className="skill-row" key={skill.label}>
+                <dt>{skill.label}</dt><dd>{skill.value}</dd>
+              </div>)}
+            </dl>
+            <p className="command"><span aria-hidden="true">$ </span>cat interests</p>
+            <p className="interests">{profile.interests[locale]}</p>
           </div>
         </section>
 
@@ -176,7 +177,7 @@ function App() {
           <ol className="timeline">
             {years.map(year => <li className="timeline-year" key={year}>
               <h3>{year}</h3>
-              {profile.timeline.filter(event => event.year === year).map(event => (
+              {milestones.filter(event => event.year === year).map(event => (
                 <article id={event.id} className="event" key={event.id}>
                   <p className="event-meta"><span className={`kind kind-${event.kind}`}>{t.kinds[event.kind as keyof typeof t.kinds]}</span><span>{event.period}</span></p>
                   <h4>{event.title[locale]}</h4>
@@ -189,6 +190,16 @@ function App() {
               ))}
             </li>)}
           </ol>
+        </section>
+
+        <section id="credentials" className="content-section" aria-labelledby="credentials-title">
+          <h2 id="credentials-title" className="section-title">{t.credentials}</h2>
+          <ul className="credentials">
+            {credentials.map(item => <li id={item.id} key={item.id}>
+              <span className="period">{item.period}</span>
+              <span><strong>{item.title[locale]}</strong>{item.kind === "award" && <span className="credential-detail">{item.detail[locale]}</span>}</span>
+            </li>)}
+          </ul>
         </section>
       </main>
 

@@ -582,6 +582,18 @@
       }
     },
     {
+      "id": "opic",
+      "title": {
+        "ko": "OPIc IH",
+        "en": "OPIc IH"
+      },
+      "period": "2026.08.30",
+      "detail": {
+        "ko": "",
+        "en": ""
+      }
+    },
+    {
       "id": "big-data",
       "title": {
         "ko": "빅데이터분석기사",
@@ -600,18 +612,6 @@
         "en": "SQLD"
       },
       "period": "2021.12.17",
-      "detail": {
-        "ko": "",
-        "en": ""
-      }
-    },
-    {
-      "id": "opic-ai",
-      "title": {
-        "ko": "OPIc AI",
-        "en": "OPIc AI"
-      },
-      "period": "2024",
       "detail": {
         "ko": "",
         "en": ""
