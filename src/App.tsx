@@ -1,181 +1,210 @@
 import { useEffect, useState } from "react";
-import { useTranslation } from "react-i18next";
-import { FiBriefcase, FiDownload, FiFileText } from "react-icons/fi";
+import { FiArrowDown, FiArrowUpRight, FiBookOpen, FiGithub } from "react-icons/fi";
+import profile from "../profile/profile.json";
+import { labels, type Locale } from "./i18n";
 
-import { Certifications } from "./components/Certifications";
-import { Achievements } from "./components/Achievements";
-import { Education } from "./components/Education";
-import { Experience } from "./components/Experience";
-import { Hero } from "./components/Hero";
-import { IntroOverlay } from "./components/IntroOverlay";
-import { LanguageToggle } from "./components/LanguageToggle";
-import { LearningHistory } from "./components/LearningHistory";
-import { Other } from "./components/Other";
-import { Projects } from "./components/Projects";
-import { Skills } from "./components/Skills";
-import { ThemeToggle } from "./components/ThemeToggle";
-import { getLocale } from "./data/siteContent";
-import type { Locale, ResolvedTheme, ThemeMode } from "./types";
+type Theme = "system" | "light" | "dark";
 
-const THEME_STORAGE_KEY = "theme_mode_v1";
-const prefersDarkQuery = "(prefers-color-scheme: dark)";
-const themeColorByTheme: Record<ResolvedTheme, string> = {
-  light: "#f8fafc",
-  dark: "#0b1220",
-};
-const cvDownloadFiles = [
-  {
-    key: "downloadCvKo",
-    href: "/downloads/inryeol-choi-cv.pdf",
-    filename: "inryeol-choi-cv.pdf",
-  },
-  {
-    key: "downloadCvEn",
-    href: "/downloads/inryeol-choi-cv-en.pdf",
-    filename: "inryeol-choi-cv-en.pdf",
-  },
-] as const;
-const portfolioDownloadFiles: Record<Locale, { href: string; filename: string }> = {
-  ko: {
-    href: "/downloads/inryeol-choi-portfolio.pdf",
-    filename: "inryeol-choi-portfolio.pdf",
-  },
-  en: {
-    href: "/downloads/inryeol-choi-portfolio-en.pdf",
-    filename: "inryeol-choi-portfolio-en.pdf",
-  },
-};
+function readLocale(): Locale {
+  const query = new URLSearchParams(location.search).get("lang");
+  if (query === "ko" || query === "en") return query;
+  return localStorage.getItem("profile_locale") === "en" ? "en" : "ko";
+}
 
-const getStoredThemeMode = (): ThemeMode => {
-  if (typeof window === "undefined") {
-    return "system";
-  }
+function readTheme(): Theme {
+  const value = localStorage.getItem("theme_mode_v1");
+  return value === "light" || value === "dark" ? value : "system";
+}
 
-  const storedValue = window.localStorage.getItem(THEME_STORAGE_KEY);
-  if (storedValue === "light" || storedValue === "dark" || storedValue === "system") {
-    return storedValue;
-  }
+const sectionIDs = ["about", "projects", "career", "timeline", "contact"] as const;
+const years = [...new Set(profile.timeline.map(({ year }) => year))];
 
-  return "system";
-};
+function ExternalLink({ label, url }: { label: string; url: string }) {
+  return <a className="text-link" href={url}>{label}<FiArrowUpRight aria-hidden="true" /></a>;
+}
 
-const getSystemTheme = (): ResolvedTheme =>
-  window.matchMedia(prefersDarkQuery).matches ? "dark" : "light";
+function Download({ locale, kind, label }: { locale: Locale; kind: "cv" | "portfolio"; label: string }) {
+  const filename = profile.documents[locale][kind];
+  return <a className="action" data-kind={kind} href={`${import.meta.env.BASE_URL}downloads/${filename}`} download={filename}>
+    <FiArrowDown aria-hidden="true" />{label}
+  </a>;
+}
 
 function App() {
-  const { i18n, t } = useTranslation();
-  const [showIntro, setShowIntro] = useState(true);
-  const [themeMode, setThemeMode] = useState<ThemeMode>(() => getStoredThemeMode());
-  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
-    typeof window === "undefined" ? "light" : getSystemTheme(),
-  );
-  const locale: Locale = getLocale(i18n.language);
-  const resolvedTheme: ResolvedTheme = themeMode === "system" ? systemTheme : themeMode;
-  const portfolioDownload = portfolioDownloadFiles[locale];
-
-  useEffect(() => {
-    const timer = window.setTimeout(() => {
-      setShowIntro(false);
-    }, 1000);
-
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, []);
+  const [locale, setLocale] = useState(readLocale);
+  const [theme, setTheme] = useState(readTheme);
+  const t = labels[locale];
 
   useEffect(() => {
     document.documentElement.lang = locale;
+    document.title = `${profile.name[locale]} — ${profile.direction}`;
+    localStorage.setItem("profile_locale", locale);
   }, [locale]);
 
   useEffect(() => {
-    const mediaQuery = window.matchMedia(prefersDarkQuery);
-    const syncSystemTheme = () => {
-      setSystemTheme(mediaQuery.matches ? "dark" : "light");
+    const media = matchMedia("(prefers-color-scheme: dark)");
+    const updateTheme = () => {
+      const resolved = theme === "system" ? (media.matches ? "dark" : "light") : theme;
+      document.documentElement.dataset.theme = resolved;
+      document.documentElement.style.colorScheme = resolved;
+      document.querySelector('meta[name="theme-color"]')?.setAttribute("content", resolved === "dark" ? "#0b1220" : "#ffffff");
     };
+    updateTheme();
+    localStorage.setItem("theme_mode_v1", theme);
+    media.addEventListener("change", updateTheme);
+    return () => media.removeEventListener("change", updateTheme);
+  }, [theme]);
 
-    syncSystemTheme();
-    mediaQuery.addEventListener("change", syncSystemTheme);
+  useEffect(() => {
+    const showAnchor = () => {
+      const target = document.getElementById(location.hash.slice(1));
+      const details = target?.querySelector("details");
+      if (details) details.open = true;
+      target?.scrollIntoView();
+    };
+    const frame = requestAnimationFrame(showAnchor);
+    window.addEventListener("hashchange", showAnchor);
     return () => {
-      mediaQuery.removeEventListener("change", syncSystemTheme);
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", showAnchor);
     };
   }, []);
 
-  useEffect(() => {
-    document.documentElement.dataset.theme = resolvedTheme;
-    document.documentElement.dataset.themeMode = themeMode;
-    document.documentElement.style.colorScheme = resolvedTheme;
-    document
-      .querySelector('meta[name="theme-color"]')
-      ?.setAttribute("content", themeColorByTheme[resolvedTheme]);
-    window.localStorage.setItem(THEME_STORAGE_KEY, themeMode);
-  }, [resolvedTheme, themeMode]);
+  function changeLocale(value: Locale) {
+    const url = new URL(location.href);
+    url.searchParams.set("lang", value);
+    history.replaceState(history.state, "", url);
+    setLocale(value);
+  }
 
   return (
     <>
-      <IntroOverlay show={showIntro} />
-      <div className="pageShell">
-        <header className="topBar">
-          <a className="brand" href="#about">
-            {t("brand")}
-          </a>
-          <div className="topBarActions">
-            <ThemeToggle mode={themeMode} resolvedTheme={resolvedTheme} onChange={setThemeMode} />
-            <a
-              className="topGithubLink"
-              href="https://github.com/InryeolChoi"
-              target="_blank"
-              rel="noreferrer"
-              aria-label={t("github")}
-            >
-              <svg aria-hidden="true" viewBox="0 0 24 24">
-                <path
-                  d="M12 1.5C6.201 1.5 1.5 6.201 1.5 12c0 4.64 3.01 8.577 7.188 9.967.525.098.712-.227.712-.504 0-.248-.009-.905-.014-1.777-2.924.636-3.541-1.409-3.541-1.409-.479-1.216-1.17-1.54-1.17-1.54-.956-.653.073-.64.073-.64 1.057.075 1.613 1.086 1.613 1.086.94 1.61 2.466 1.145 3.067.876.095-.68.368-1.145.67-1.409-2.334-.266-4.788-1.167-4.788-5.193 0-1.147.41-2.086 1.083-2.821-.109-.266-.469-1.337.103-2.788 0 0 .883-.283 2.896 1.078A10.08 10.08 0 0 1 12 6.614c.892.004 1.79.121 2.629.355 2.012-1.361 2.894-1.078 2.894-1.078.573 1.451.213 2.522.104 2.788.675.735 1.082 1.674 1.082 2.821 0 4.036-2.458 4.924-4.798 5.185.378.326.714.971.714 1.957 0 1.413-.013 2.552-.013 2.899 0 .279.186.607.719.503C19.493 20.573 22.5 16.638 22.5 12c0-5.799-4.701-10.5-10.5-10.5Z"
-                  fill="currentColor"
-                />
-              </svg>
-              <span>{t("github")}</span>
-            </a>
+      <a className="skip-link" href="#content">{t.skip}</a>
+      <header className="site-header">
+        <div className="shell toolbar">
+          <a className="brand" href="#about">inchoi<span aria-hidden="true">/</span></a>
+          <nav className="main-nav" aria-label={t.nav}>
+            {sectionIDs.map(id => <a key={id} href={`#${id}`}>{t.sections[id]}</a>)}
+          </nav>
+          <div className="toolbar-controls">
+            <div className="language" role="group" aria-label={t.language}>
+              <button lang="ko" aria-label="한국어" aria-pressed={locale === "ko"} onClick={() => changeLocale("ko")}>KO</button>
+              <button lang="en" aria-label="English" aria-pressed={locale === "en"} onClick={() => changeLocale("en")}>EN</button>
+            </div>
+            <select aria-label={t.theme} className="theme" value={theme} onChange={event => setTheme(event.target.value as Theme)}>
+              <option value="system">{t.system}</option>
+              <option value="light">{t.light}</option>
+              <option value="dark">{t.dark}</option>
+            </select>
           </div>
-        </header>
+        </div>
+      </header>
 
-        <main className="pageContent" id="content">
-          <Hero locale={locale} />
-          <Skills locale={locale} />
-          <Projects locale={locale} />
-          <Achievements locale={locale} />
-          <LearningHistory locale={locale} />
-          <Education locale={locale} />
-          <Certifications locale={locale} />
-          <Experience locale={locale} />
-          <Other locale={locale} />
-        </main>
-        <footer className="pageFooter" aria-label={t("documentDownloads")}>
-          <div className="downloadActions">
-            {cvDownloadFiles.map((file) => (
-              <a
-                key={file.key}
-                className="downloadButton"
-                href={file.href}
-                download={file.filename}
-              >
-                <FiFileText aria-hidden="true" className="downloadButtonIcon" />
-                <span>{t(file.key)}</span>
-                <FiDownload aria-hidden="true" className="downloadButtonCue" />
-              </a>
-            ))}
-            <a
-              className="downloadButton downloadButtonSecondary"
-              href={portfolioDownload.href}
-              download={portfolioDownload.filename}
-            >
-              <FiBriefcase aria-hidden="true" className="downloadButtonIcon" />
-              <span>{t("downloadPortfolio")}</span>
-              <FiDownload aria-hidden="true" className="downloadButtonCue" />
-            </a>
+      <main id="content" className="shell">
+        <section id="about" className="hero" aria-labelledby="profile-name">
+          <div className="hero-copy">
+            <h1 id="profile-name">{profile.name[locale]}</h1>
+            <p className="direction" lang="en">{profile.direction}</p>
+            <p className="tagline" lang="en">{profile.tagline}</p>
+            <div className="actions">
+              <Download locale={locale} kind="cv" label="CV" />
+              <Download locale={locale} kind="portfolio" label="Portfolio" />
+              <a className="action" href={profile.links[0].url}><FiGithub aria-hidden="true" />GitHub</a>
+              <a className="action" href={profile.links[1].url}><FiBookOpen aria-hidden="true" />Blog</a>
+            </div>
           </div>
-        </footer>
-        <LanguageToggle locale={locale} />
-      </div>
+          <div className="hero-details">
+            <div className="summary">
+              {profile.webIntro[locale].map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+            </div>
+            <div id="skills" className="skills" aria-label={t.skills}>
+              <p className="command"><span aria-hidden="true">$ </span>cat skills</p>
+              <dl>
+                {profile.skills.map(skill => <div className="skill-row" key={skill.label}>
+                  <dt>{skill.label}</dt><dd>{skill.value}</dd>
+                </div>)}
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="content-section" aria-labelledby="projects-title">
+          <h2 id="projects-title" className="section-title">{t.sections.projects}</h2>
+          <div className="project-grid">
+            {profile.projects.map(project => <article className="project" id={project.id} key={project.id}>
+              <div className="project-header">
+                <h3>{project.title[locale]}</h3>
+                <p className="period">{project.period[locale]}</p>
+              </div>
+              <p className="project-summary">{project.summary[locale]}</p>
+              <p className="stack">{project.stack.join(" / ")}</p>
+              <ul>
+                {project.bullets[locale].map(bullet => <li key={bullet}>{bullet}</li>)}
+              </ul>
+              <div className="project-links">
+                {project.links.map(link => <ExternalLink key={link.url} {...link} />)}
+              </div>
+            </article>)}
+          </div>
+        </section>
+
+        <section id="career" className="content-section" aria-labelledby="career-title">
+          <h2 id="career-title" className="section-title">{t.sections.career}</h2>
+          <div id="experience" className="career">
+            <h3>{profile.company[locale]}</h3>
+            {profile.career.map(role => <article className="role" key={role.id}>
+              <div className="role-heading">
+                <h4>{role.title[locale]}</h4>
+                <p className="period">{role.period[locale]}</p>
+              </div>
+              <p>{role.summary[locale]}</p>
+              {role.cases.length > 0 && <ul className="case-grid">
+                {role.cases.filter(item => !("portfolioOnly" in item && item.portfolioOnly)).map(item => <li key={item.id}>
+                  <h5>{item.title[locale]}</h5>
+                  {item.stack.length > 0 && <p className="stack">{item.stack.join(" / ")}</p>}
+                  <p>{item.summary[locale]}</p>
+                </li>)}
+              </ul>}
+            </article>)}
+          </div>
+        </section>
+
+        <section id="timeline" className="content-section" aria-labelledby="timeline-title">
+          <h2 id="timeline-title" className="section-title">{t.sections.timeline}</h2>
+          <ol className="timeline">
+            {years.map(year => <li className="timeline-year" key={year}>
+              <h3>{year}</h3>
+              {profile.timeline.filter(event => event.year === year).map(event => (
+                <article id={event.id} className="event" key={event.id}>
+                  <p className="event-meta"><span className={`kind kind-${event.kind}`}>{t.kinds[event.kind as keyof typeof t.kinds]}</span><span>{event.period}</span></p>
+                  <h4>{event.title[locale]}</h4>
+                  <p>{event.detail[locale]}</p>
+                  {event.more[locale].length > 0 && <details>
+                    <summary>{t.details}</summary>
+                    <ul>{event.more[locale].map(item => <li key={item}>{item}</li>)}</ul>
+                  </details>}
+                </article>
+              ))}
+            </li>)}
+          </ol>
+        </section>
+      </main>
+
+      <footer id="contact" className="footer">
+        <div className="shell footer-inner">
+          <h2 className="section-title">{t.sections.contact}</h2>
+          <div className="footer-links">
+            <a className="text-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+            {profile.links.slice(0, 2).map(link => <ExternalLink key={link.url} {...link} />)}
+          </div>
+          <div className="actions">
+            <Download locale="ko" kind="cv" label="CV · KO" />
+            <Download locale="en" kind="cv" label="CV · EN" />
+            <Download locale="ko" kind="portfolio" label="Portfolio · KO" />
+            <Download locale="en" kind="portfolio" label="Portfolio · EN" />
+          </div>
+        </div>
+      </footer>
     </>
   );
 }
